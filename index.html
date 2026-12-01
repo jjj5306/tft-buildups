@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>19시즌 초보자 빌드업 6선</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: 모바일 1열, 상단 고정 빌드업 칩 내비 + 빌드별 카드(조건 → 빌드업 → 분기 → 최종 덱) */
+:root{
+  --bg:#f3f4f8; --surface:#ffffff; --fg:#1a1d2b; --muted:#5d6377; --line:#dfe2ec;
+  --gold:#a8730d; --gold-soft:#fbf1dc; --chip:#eef0f6; --final:#1f2540; --final-fg:#f6e7c4;
+  --b1:#c2410c; --b2:#2563eb; --b3:#c026d3; --b4:#7c3aed; --b5:#0891b2; --b6:#db2777;
+  --font:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10121c; --surface:#1a1d2b; --fg:#e9ebf3; --muted:#9aa0b6; --line:#2c3146;
+  --gold:#e8b44c; --gold-soft:#2e2717; --chip:#252a3d; --final:#0b0d16; --final-fg:#f3d58f;
+  --b1:#fb8a4c; --b2:#6ea1ff; --b3:#e879f9; --b4:#a78bfa; --b5:#38c6e0; --b6:#f472b6;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10121c; --surface:#1a1d2b; --fg:#e9ebf3; --muted:#9aa0b6; --line:#2c3146;
+  --gold:#e8b44c; --gold-soft:#2e2717; --chip:#252a3d; --final:#0b0d16; --final-fg:#f3d58f;
+  --b1:#fb8a4c; --b2:#6ea1ff; --b3:#e879f9; --b4:#a78bfa; --b5:#38c6e0; --b6:#f472b6;
+  color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:640px;margin:0 auto}
+header.top{padding-block:20px 8px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--gold);font-weight:700}
+h1{font-size:24px;font-weight:900;margin:4px 0 6px;text-wrap:balance;line-height:1.3}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.sub a{color:var(--gold)}
+nav.chips{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+nav.chips a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav.chips a i{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+h2.sec{font-size:13px;letter-spacing:.06em;color:var(--muted);margin:22px 0 10px;font-weight:700}
+.pick{display:grid;gap:8px}
+.pick a{display:grid;grid-template-columns:4px 1fr;gap:10px;text-decoration:none;color:inherit;background:var(--surface);
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 0;overflow:hidden}
+.pick a::before{content:"";background:var(--c);border-radius:0 3px 3px 0}
+.pick .when{font-size:13px;color:var(--muted)}
+.pick .then{font-weight:700;font-size:14px}
+.pick .then b{color:var(--gold)}
+section.build{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:16px}
+.build h3{margin:0;font-size:20px;font-weight:900;display:flex;align-items:baseline;gap:8px}
+.build h3 .no{color:var(--c);font-size:14px}
+.cond{margin:8px 0 0;font-size:14px;background:var(--gold-soft);border-radius:8px;padding:8px 10px}
+.cond b{color:var(--gold)}
+.lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:14px 0 6px}
+.units{display:flex;flex-wrap:wrap;gap:6px}
+.u{background:var(--chip);border-radius:6px;padding:3px 8px;font-size:13px;font-weight:500;white-space:nowrap}
+.u s{text-decoration:none;color:var(--gold);font-weight:900;margin-left:3px;font-size:12px}
+.u.q{border:1px dashed var(--muted);background:transparent;color:var(--muted)}
+.syn{font-size:12.5px;color:var(--muted);margin-top:6px}
+ul.tips{margin:6px 0 0;padding-left:18px}
+ul.tips li{margin:3px 0}
+.branch{border-left:2px solid var(--line);padding-left:12px;margin-top:14px}
+.branch h4{margin:0;font-size:15px;font-weight:700}
+.branch h4 .tag{font-size:11px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:2px}
+.final{background:var(--final);color:var(--final-fg);border-radius:10px;padding:12px;margin-top:10px}
+.final .lbl{color:var(--final-fg);opacity:.8;margin-top:0}
+.final .u{background:rgba(255,255,255,.1);color:#f4f1ea}
+.final .u s{color:#f3c55f}
+.final .syn{color:var(--final-fg);opacity:.85}
+.shot{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:941/436;border-radius:8px;margin-top:10px;border:1px solid var(--line);background:#0e0f17}
+.final .shot{border-color:rgba(255,255,255,.14)}
+.shot-cap{font-size:11.5px;color:var(--muted);margin-top:4px}
+.final .shot-cap{color:var(--final-fg);opacity:.7}
+.note{font-size:12.5px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">TFT 19시즌 · 하논코치 영상 정리</div>
+    <h1>초보자 빌드업 6선과 최종 덱</h1>
+    <p class="sub">출처: <a href="https://youtu.be/_TvfRleTht0" target="_blank" rel="noopener">19시즌 오픈 1일전 초보자 필독 6가지 빌드업</a> · ★ 숫자는 성급입니다.</p>
+  </header>
+
+  <nav class="chips" aria-label="빌드업 바로가기">
+    <a href="#pick" style="--c:var(--gold)"><i></i>상황별 선택</a>
+    <a href="#b1" style="--c:var(--b1)"><i></i>학살자</a>
+    <a href="#b2" style="--c:var(--b2)"><i></i>경호대</a>
+    <a href="#b3" style="--c:var(--b3)"><i></i>하이퍼팝</a>
+    <a href="#b4" style="--c:var(--b4)"><i></i>락</a>
+    <a href="#b5" style="--c:var(--b5)"><i></i>비치팝</a>
+    <a href="#b6" style="--c:var(--b6)"><i></i>K/DA</a>
+  </nav>
+
+  <h2 class="sec" id="pick">초반 상황별 선택</h2>
+  <div class="pick">
+    <a href="#b1" style="--c:var(--b1)"><div><div class="when">프론트맨+학살자 · 비에고 나옴</div><div class="then">→ <b>아무무·비에고·브라이어</b> 7렙 리롤</div></div></a>
+    <a href="#b1" style="--c:var(--b1)"><div><div class="when">프론트맨+학살자 · 비에고 안 나옴 / AP템</div><div class="then">→ 카타 AP → <b>알리·오로라</b> 8렙 리롤</div></div></a>
+    <a href="#b2" style="--c:var(--b2)"><div><div class="when">경호대 기물 잘 나옴</div><div class="then">→ <b>6경호대 레나타</b> 리롤 (레오나 없으면 티버)</div></div></a>
+    <a href="#b3" style="--c:var(--b3)"><div><div class="when">2-3까지 하이퍼팝 기물 잘 나옴</div><div class="then">→ <b>하이퍼팝 리롤</b> (세라핀 또는 스웨인)</div></div></a>
+    <a href="#b3" style="--c:var(--b3)"><div><div class="when">하이퍼팝 기물 안 나옴</div><div class="then">→ 유나라 구인수 → <b>8렙 7이온충격기</b></div></div></a>
+    <a href="#b4" style="--c:var(--b4)"><div><div class="when">초반 락 기물 잘 나옴</div><div class="then">→ 바루스/카밀 베인템 → <b>9렙 리롤 7락</b></div></div></a>
+    <a href="#b5" style="--c:var(--b5)"><div><div class="when">타릭·조이 나옴</div><div class="then">→ 애쉬 해금 → <b>블라디·탈리야</b> 해금 덱</div></div></a>
+    <a href="#b6" style="--c:var(--b6)"><div><div class="when">니코를 키울 수 있음</div><div class="then">→ <b>K/DA 15★ 리롤</b></div></div></a>
+    <a href="#b6" style="--c:var(--b6)"><div><div class="when">니코를 키울 수 없음</div><div class="then">→ <b>K/DA 운영덱</b> (스미치 또는 문도)</div></div></a>
+  </div>
+
+  <!-- 1 학살자 -->
+  <section class="build" id="b1" style="--c:var(--b1)">
+    <h3><span class="no">01</span>학살자</h3>
+    <p class="cond"><b>조건</b> 초반에 프론트맨과 학살자를 함께 조합할 수 있을 때</p>
+    <div class="lbl">초반 빌드업</div>
+    <div class="units"><span class="u">카타리나</span><span class="u">세트</span><span class="u">케인</span><span class="u">엘리스</span><span class="u">이즈리얼</span></div>
+    <div class="syn">HEARTSTEEL 3 · 학살자 2 · 프론트맨 2</div>
+    <img class="shot" src="img/b1-build.png" alt="학살자 빌드업 배치도" loading="lazy">
+
+    <div class="branch">
+      <h4><span class="tag">1-1</span>비에고가 나온 경우</h4>
+      <ul class="tips"><li>비에고는 성장형이라 초반에 나와서 키울 수 있어야 성립합니다.</li></ul>
+      <div class="final">
+        <div class="lbl">최종 덱 · 7렙 리롤</div>
+        <div class="units"><span class="u">아무무<s>★3</s></span><span class="u">브라이어<s>★3</s></span><span class="u">비에고<s>★3</s></span><span class="u">가렌</span><span class="u">카밀</span><span class="u">케인</span><span class="u">요네</span><span class="u">야스오</span></div>
+        <div class="syn">학살자 6</div>
+        <img class="shot" src="img/b1-1.png" alt="아무무 비에고 브라이어 리롤덱 배치도" loading="lazy">
+      </div>
+    </div>
+
+    <div class="branch">
+      <h4><span class="tag">1-2</span>비에고 안 나옴 / AP템으로 가야 할 때</h4>
+      <ul class="tips"><li>기존 빌드업을 유지하고 카타리나에게 AP 아이템을 줍니다.</li></ul>
+      <div class="final">
+        <div class="lbl">최종 덱 · 8렙 리롤 「알리·오로라」 (배치 중요)</div>
+        <div class="units"><span class="u">알리스타<s>★2</s></span><span class="u">로크<s>★2</s></span><span class="u">오로라<s>★2</s></span><span class="u">갈리오</span><span class="u">스웨인</span><span class="u">바드</span><span class="u">멜</span><span class="u">파이크</span><span class="u q">미표기 기물</span></div>
+        <div class="syn">락 3 · 무법자 2 · 비전 마법사 2 · 프론트맨 2 · 신속타격대 2 · 재즈 2</div>
+        <img class="shot" src="img/b1-3.png" alt="알리 오로라 8렙 리롤 배치도" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 경호대 -->
+  <section class="build" id="b2" style="--c:var(--b2)">
+    <h3><span class="no">02</span>경호대</h3>
+    <p class="cond"><b>조건</b> 경호대 기물이 잘 나왔을 때 · 가장 간편하게 밀 수 있는 조합</p>
+    <div class="lbl">초반 빌드업</div>
+    <div class="units"><span class="u">나서스</span><span class="u">잭스</span><span class="u">레나타</span><span class="u">케넨</span><span class="u">릴리아</span></div>
+    <div class="syn">경호대 4</div>
+    <img class="shot" src="img/b2-build.png" alt="경호대 빌드업 배치도" loading="lazy">
+    <div class="shot-cap">영상 배치도에는 레나타가 중국어 이름(烈娜塔)으로 표시되어 있습니다.</div>
+    <div class="lbl">운영</div>
+    <ul class="tips">
+      <li>6렙에서 나서스·잭스·레나타를 3성으로 만듭니다.</li>
+      <li>7렙 도달 후 경호대 6을 맞춥니다.</li>
+      <li>레오나가 없으면 애니 2성에게 아이템을 하나 넣어 <b>티버</b>를 해금하고 경호대로 씁니다.</li>
+    </ul>
+    <div class="final">
+      <div class="lbl">최종 덱 · 6경호대 레나타 리롤</div>
+      <div class="units"><span class="u">나서스<s>★3</s></span><span class="u">잭스<s>★3</s></span><span class="u">레나타<s>★3</s></span><span class="u">케넨</span><span class="u">릴리아</span><span class="u">크산테</span><span class="u">레오나 / 티버</span></div>
+      <div class="syn">경호대 6 · 클래식 2 · K/DA 4★</div>
+      <img class="shot" src="img/b2-1.png" alt="6경호대 레나타 리롤덱 배치도" loading="lazy">
+      <div class="shot-cap">빨간 원: 레오나가 없으면 티버로 교체하는 자리</div>
+    </div>
+  </section>
+
+  <!-- 3 하이퍼팝 -->
+  <section class="build" id="b3" style="--c:var(--b3)">
+    <h3><span class="no">03</span>하이퍼팝</h3>
+    <p class="cond"><b>핵심</b> 이번 시즌 초반에 구인수를 가장 잘 쓰는 기물은 <b>직스</b></p>
+    <div class="lbl">초반 빌드업</div>
+    <div class="units"><span class="u">직스</span><span class="u">유나라</span><span class="u">코부코</span></div>
+    <ul class="tips"><li>코부코는 직스 2성에게 아이템을 하나 넣어야 해금됩니다.</li></ul>
+    <img class="shot" src="img/b3-build.png" alt="하이퍼팝 빌드업 배치도" loading="lazy">
+
+    <div class="branch">
+      <h4><span class="tag">A</span>2-3까지 하이퍼팝 기물이 잘 나온 경우</h4>
+      <ul class="tips">
+        <li>2-3까지 리롤을 4번 돌리면 세라핀이 해금됩니다.</li>
+        <li>4렙까지는 세라핀을 해금만 해 두고 직스·트리스타나·룰루·코부코를 씁니다.</li>
+        <li>5렙부터 세라핀을 투입합니다. 세라핀 대신 스웨인도 되며, 스웨인이 더 좋습니다.</li>
+        <li>3성 기물이 4개가 되면 세라핀이 슈퍼스타로 변신합니다. 3성 4개를 완성한 뒤 레벨업을 밉니다.</li>
+      </ul>
+      <img class="shot" src="img/b3-1.png" alt="하이퍼팝 4렙 구간 배치도" loading="lazy">
+      <div class="shot-cap">4렙까지: 세라핀 해금만 해 두고 하이퍼팝 기물로 버팁니다.</div>
+      <div class="final">
+        <div class="lbl">최종 덱 · 하이퍼팝 리롤</div>
+        <div class="units"><span class="u">코부코<s>★3</s></span><span class="u">직스<s>★3</s></span><span class="u">세라핀<s>★3</s></span><span class="u">룰루<s>★3</s></span><span class="u">티모<s>★3</s></span><span class="u">트리스타나</span><span class="u">스웨인</span></div>
+        <div class="syn">하이퍼팝 5 · 비전 마법사 2 · 프론트맨 2</div>
+        <img class="shot" src="img/b3-2.png" alt="하이퍼팝 리롤덱 배치도" loading="lazy">
+      </div>
+    </div>
+
+    <div class="branch">
+      <h4><span class="tag">B</span>하이퍼팝 기물이 안 나오는 경우 → 이온충격기</h4>
+      <ul class="tips">
+        <li>유나라에게 구인수를 주고 빌드업합니다. (유나라★2, 직스, 애니, 엘리스)</li>
+        <li>리롤하지 않고 레벨업을 밀어 8렙에 도달합니다.</li>
+      </ul>
+      <img class="shot" src="img/b3-3.png" alt="이온충격기 빌드업 배치도" loading="lazy">
+      <div class="final">
+        <div class="lbl">최종 덱 · 8렙 7이온충격기 (배치 중요)</div>
+        <div class="units"><span class="u">티버</span><span class="u">쉬바나</span><span class="u">애니</span><span class="u">그웬</span><span class="u">레오나</span><span class="u">오로라</span><span class="u">엘리스</span><span class="u">징크스</span><span class="u">미스 포츈</span></div>
+        <div class="syn">Ionic Spark 7 · 스타 제조기 2 · 경호대 2 · 프론트맨 2</div>
+        <img class="shot" src="img/b3-4.png" alt="7이온충격기 조합 배치도" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 락 -->
+  <section class="build" id="b4" style="--c:var(--b4)">
+    <h3><span class="no">04</span>락</h3>
+    <p class="cond"><b>조건</b> 초반에 락 기물이 잘 나왔을 때</p>
+    <div class="lbl">초반 빌드업</div>
+    <div class="units"><span class="u">카밀</span><span class="u">올라프</span><span class="u">타릭</span><span class="u">바루스</span><span class="u">이즈리얼</span><span class="u q">미표기 기물</span></div>
+    <div class="syn">락 3</div>
+    <ul class="tips">
+      <li>바루스에게 베인 아이템을 주고 빌드업합니다.</li>
+      <li>카밀이 2성이 되면 카밀이 훨씬 좋으므로 아이템을 카밀에게 넘깁니다.</li>
+    </ul>
+    <img class="shot" src="img/b4-build.png" alt="락 빌드업 배치도" loading="lazy">
+    <div class="final">
+      <div class="lbl">최종 덱 · 해금으로 8렙을 넘기고 9렙 리롤</div>
+      <div class="units"><span class="u">쉬바나</span><span class="u">파이크</span><span class="u">베인</span><span class="u">로크</span><span class="u">카밀</span><span class="u">사미라</span><span class="u">스웨인</span><span class="u">올라프</span><span class="u">바루스</span><span class="u q">미표기 기물</span></div>
+      <div class="syn">락 7 · Trickshot 2 · 무법자 2 · 프론트맨 2 · 쉬바나는 다른 탱커로 대체 가능</div>
+      <img class="shot" src="img/b4-1.png" alt="7락 9렙 리롤 배치도" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 5 비치팝 -->
+  <section class="build" id="b5" style="--c:var(--b5)">
+    <h3><span class="no">05</span>비치팝</h3>
+    <p class="cond"><b>조건</b> 타릭과 조이가 나왔을 때</p>
+    <div class="lbl">초반 빌드업</div>
+    <div class="units"><span class="u">올라프</span><span class="u">타릭</span><span class="u">조이<s>★2</s></span><span class="u">애쉬</span></div>
+    <div class="syn">비치팝 3 · 아이템 2개를 넣어 애쉬 해금</div>
+    <img class="shot" src="img/b5-build.png" alt="비치팝 빌드업 배치도" loading="lazy">
+    <div class="lbl">해금 순서</div>
+    <ul class="tips">
+      <li><b>블라디미르:</b> 8렙에서 메인 탱커 혼자 서고 1열·2열을 모두 비웁니다.</li>
+      <li><b>탈리야:</b> (비치팝) 악기 주변에 1~5코스트 챔피언을 하나씩 둘러 배치합니다.</li>
+      <li>8렙 리롤은 해금 전에 해도 괜찮습니다.</li>
+    </ul>
+    <div class="final">
+      <div class="lbl">최종 덱 · 블라디 → 탈리야 해금</div>
+      <div class="units"><span class="u">자크</span><span class="u">애니</span><span class="u">브라움</span><span class="u">타릭</span><span class="u">블라디미르</span><span class="u">탈리야</span><span class="u">유미</span></div>
+      <div class="syn">전쟁기계 4 · 비치팝 3 · 앙코르 2 · 비전 마법사 2 · Illbeats 2</div>
+      <img class="shot" src="img/b5-1.png" alt="블라디미르 탈리야 해금 덱 배치도" loading="lazy">
+    </div>
+  </section>
+
+  <!-- 6 KDA -->
+  <section class="build" id="b6" style="--c:var(--b6)">
+    <h3><span class="no">06</span>K/DA</h3>
+    <p class="cond"><b>핵심</b> 니코는 적 챔피언을 처치할 때마다 AP를 영구적으로 쌓습니다.</p>
+    <div class="lbl">초반 빌드업</div>
+    <div class="units"><span class="u">니코<s>★2</s></span><span class="u">릴리아<s>★2</s></span><span class="u">그라가스</span><span class="u">케넨</span></div>
+    <div class="syn">K/DA 5★</div>
+    <img class="shot" src="img/b6-build.png" alt="K/DA 빌드업 배치도" loading="lazy">
+
+    <div class="branch">
+      <h4><span class="tag">6-1</span>니코를 키울 수 있을 때 → 리롤덱</h4>
+      <ul class="tips">
+        <li>2-3에 세라핀을 해금합니다.</li>
+        <li>5~6렙에서 리롤해 3성을 완성한 뒤 레벨업을 밉니다.</li>
+      </ul>
+      <div class="final">
+        <div class="lbl">최종 덱 · K/DA 리롤</div>
+        <div class="units"><span class="u">그라가스<s>★3</s></span><span class="u">릴리아<s>★3</s></span><span class="u">니코<s>★3</s></span><span class="u">세라핀<s>★3</s></span><span class="u">에코</span><span class="u">레오나</span><span class="u">이블린</span><span class="u">카이사</span></div>
+        <div class="syn">K/DA 15★ · 경호대 2 · 전쟁기계 2 · 신동 2</div>
+        <img class="shot" src="img/b6-1.png" alt="K/DA 리롤덱 배치도" loading="lazy">
+      </div>
+    </div>
+
+    <div class="branch">
+      <h4><span class="tag">6-2</span>니코를 키울 수 없을 때 → 운영덱</h4>
+      <ul class="tips">
+        <li>리롤하지 않고 레벨업을 밀면서 덱을 구성합니다.</li>
+        <li>스미치는 9렙에 넣습니다. 스미치가 더 좋지만 문도로 대체해도 됩니다.</li>
+      </ul>
+      <div class="final">
+        <div class="lbl">최종 덱 · K/DA 운영</div>
+        <div class="units"><span class="u">스미치 / 문도</span><span class="u">레오나<s>★2</s></span><span class="u">아리<s>★2</s></span><span class="u">멜<s>★2</s></span><span class="u">가렌</span><span class="u">크산테</span><span class="u">스웨인</span><span class="u">갈리오</span><span class="u">비에고</span></div>
+        <div class="syn">안무가 3 · 경호대 2 · 학살자 2 · 비전 마법사 2 · 프론트맨 2 · 재즈 2 · K/DA 4★</div>
+        <img class="shot" src="img/b6-2.png" alt="K/DA 운영덱 배치도" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <p class="note">배치도 이미지는 영상 화면을 캡처한 것입니다(출처: 하논코치 유튜브, DataTFT 배치도). 「미표기 기물」은 배치도에 이름표가 없어 확인하지 못한 기물입니다. 시너지 수치는 영상 화면에 표시된 값입니다.</p>
+</div>
+
+</body>
+</html>
