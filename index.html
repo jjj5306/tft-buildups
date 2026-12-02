@@ -3,297 +3,646 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>19시즌 초보자 빌드업 6선</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<title>19시즌 1티어 덱 총정리</title>
+<meta name="description" content="TFT 19시즌 1티어 리롤·운영·밸류덱 16개와 초반 빌드업을 모바일에서 보기 좋게 정리한 페이지입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
-/* Layout: 모바일 1열, 상단 고정 빌드업 칩 내비 + 빌드별 카드(조건 → 빌드업 → 분기 → 최종 덱) */
+/* 모바일 1열. 덱마다 보드 캡처 1장 + 개조식 설명 */
 :root{
-  --bg:#f3f4f8; --surface:#ffffff; --fg:#1a1d2b; --muted:#5d6377; --line:#dfe2ec;
-  --gold:#a8730d; --gold-soft:#fbf1dc; --chip:#eef0f6; --final:#1f2540; --final-fg:#f6e7c4;
-  --b1:#c2410c; --b2:#2563eb; --b3:#c026d3; --b4:#7c3aed; --b5:#0891b2; --b6:#db2777;
+  --bg:#f3f4f8; --surface:#fff; --fg:#161925; --muted:#575d72; --line:#dde0ea; --gold:#9a6608;
+  --reroll:#c2410c; --fast:#2563eb; --value:#7c3aed; --etc:#0e7490;
   --font:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#10121c; --surface:#1a1d2b; --fg:#e9ebf3; --muted:#9aa0b6; --line:#2c3146;
-  --gold:#e8b44c; --gold-soft:#2e2717; --chip:#252a3d; --final:#0b0d16; --final-fg:#f3d58f;
-  --b1:#fb8a4c; --b2:#6ea1ff; --b3:#e879f9; --b4:#a78bfa; --b5:#38c6e0; --b6:#f472b6;
-  color-scheme:dark}}
+  --bg:#0f111a; --surface:#191c29; --fg:#eceef5; --muted:#a0a6bb; --line:#2b3045; --gold:#eab54d;
+  --reroll:#fb8a4c; --fast:#6ea1ff; --value:#b197fc; --etc:#38c6e0; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#10121c; --surface:#1a1d2b; --fg:#e9ebf3; --muted:#9aa0b6; --line:#2c3146;
-  --gold:#e8b44c; --gold-soft:#2e2717; --chip:#252a3d; --final:#0b0d16; --final-fg:#f3d58f;
-  --b1:#fb8a4c; --b2:#6ea1ff; --b3:#e879f9; --b4:#a78bfa; --b5:#38c6e0; --b6:#f472b6;
-  color-scheme:dark}
+  --bg:#0f111a; --surface:#191c29; --fg:#eceef5; --muted:#a0a6bb; --line:#2b3045; --gold:#eab54d;
+  --reroll:#fb8a4c; --fast:#6ea1ff; --value:#b197fc; --etc:#38c6e0; color-scheme:dark}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
+html{scroll-behavior:smooth;scroll-padding-top:62px;-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.6;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:640px;margin:0 auto}
-header.top{padding-block:20px 8px}
-.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--gold);font-weight:700}
-h1{font-size:24px;font-weight:900;margin:4px 0 6px;text-wrap:balance;line-height:1.3}
-.sub{color:var(--muted);font-size:13px;margin:0}
-.sub a{color:var(--gold)}
-nav.chips{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);
-  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px));
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere;
+  padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:680px;margin:0 auto}
+header.top{padding:22px 0 10px}
+.eyebrow{font-size:12.5px;letter-spacing:.06em;color:var(--gold);font-weight:700}
+h1{font-size:25px;font-weight:900;margin:4px 0 8px;line-height:1.3}
+header ul{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+header a{color:var(--gold);font-weight:700}
+nav.chips{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px;margin:0 -16px;
   display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
 nav.chips::-webkit-scrollbar{display:none}
-nav.chips a{flex:0 0 auto;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);
-  border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;white-space:nowrap}
-nav.chips a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-nav.chips a i{font-style:normal;display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
-h2.sec{font-size:13px;letter-spacing:.06em;color:var(--muted);margin:22px 0 10px;font-weight:700}
-.pick{display:grid;gap:8px}
-.pick a{display:grid;grid-template-columns:4px 1fr;gap:10px;text-decoration:none;color:inherit;background:var(--surface);
-  border:1px solid var(--line);border-radius:10px;padding:10px 12px 10px 0;overflow:hidden}
-.pick a::before{content:"";background:var(--c);border-radius:0 3px 3px 0}
-.pick .when{font-size:13px;color:var(--muted)}
-.pick .then{font-weight:700;font-size:14px}
-.pick .then b{color:var(--gold)}
-section.build{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:16px}
-.build h3{margin:0;font-size:20px;font-weight:900;display:flex;align-items:baseline;gap:8px}
-.build h3 .no{color:var(--c);font-size:14px}
-.cond{margin:8px 0 0;font-size:14px;background:var(--gold-soft);border-radius:8px;padding:8px 10px}
-.cond b{color:var(--gold)}
-.lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:14px 0 6px}
-.units{display:flex;flex-wrap:wrap;gap:6px}
-.u{background:var(--chip);border-radius:6px;padding:3px 8px;font-size:13px;font-weight:500;white-space:nowrap}
-.u s{text-decoration:none;color:var(--gold);font-weight:900;margin-left:3px;font-size:12px}
-.u.q{border:1px dashed var(--muted);background:transparent;color:var(--muted)}
-.syn{font-size:12.5px;color:var(--muted);margin-top:6px}
-ul.tips{margin:6px 0 0;padding-left:18px}
-ul.tips li{margin:3px 0}
-.branch{border-left:2px solid var(--line);padding-left:12px;margin-top:14px}
-.branch h4{margin:0;font-size:15px;font-weight:700}
-.branch h4 .tag{font-size:11px;font-weight:700;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:2px}
-.final{background:var(--final);color:var(--final-fg);border-radius:10px;padding:12px;margin-top:10px}
-.final .lbl{color:var(--final-fg);opacity:.8;margin-top:0}
-.final .u{background:rgba(255,255,255,.1);color:#f4f1ea}
-.final .u s{color:#f3c55f}
-.final .syn{color:var(--final-fg);opacity:.85}
-.shot{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:941/436;border-radius:8px;margin-top:10px;border:1px solid var(--line);background:#0e0f17}
-.final .shot{border-color:rgba(255,255,255,.14)}
-.shot-cap{font-size:11.5px;color:var(--muted);margin-top:4px}
-.final .shot-cap{color:var(--final-fg);opacity:.7}
-.note{font-size:12.5px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+nav.chips a{flex:0 0 auto;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:7px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+nav.chips a i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c);vertical-align:1px}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+h2.sec{font-size:19px;font-weight:900;margin:30px 0 8px;display:flex;align-items:center;gap:8px}
+h2.sec::before{content:"";width:5px;height:20px;border-radius:3px;background:var(--c)}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+section.deck{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:16px}
+.deck h3{margin:0;font-size:21px;font-weight:900;line-height:1.35}
+.deck h3 .no{color:var(--c);font-size:14px;font-weight:900;margin-right:6px;vertical-align:2px}
+.shot{display:block;margin-top:12px}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:1000/593;border-radius:9px;border:1px solid var(--line);background:#11131c}
+.shot.old img{aspect-ratio:941/436}
+h4{font-size:14px;font-weight:900;color:var(--c);margin:16px 0 2px}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+li b{color:var(--gold)}
+ul.pick li a{color:inherit;text-decoration:none}
+ul.pick li a b{color:var(--c)}
+.top-link{display:block;text-align:right;font-size:13px;color:var(--muted);margin-top:12px;text-decoration:none}
+.note{font-size:13px;color:var(--muted);margin-top:30px;border-top:1px solid var(--line);padding-top:12px}
+.note li{margin:3px 0}
 </style>
 </head>
 <body>
-
 <div class="wrap">
-  <header class="top">
-    <div class="eyebrow">TFT 19시즌 · 하논코치 영상 정리</div>
-    <h1>초보자 빌드업 6선과 최종 덱</h1>
-    <p class="sub">출처: <a href="https://youtu.be/_TvfRleTht0" target="_blank" rel="noopener">19시즌 오픈 1일전 초보자 필독 6가지 빌드업</a> · ★ 숫자는 성급입니다.</p>
+  <header class="top" id="top">
+    <div class="eyebrow">TFT 19시즌 · 오픈 직전 PBE 기준</div>
+    <h1>1티어 덱 16개 + 초반 빌드업 총정리</h1>
+    <ul>
+      <li>최신 덱·아이템·배치: <a href="https://youtu.be/jZpARvytJck" target="_blank" rel="noopener">발명 「롤토체스 시즌19 총정리」</a></li>
+      <li>초반 빌드업: <a href="https://youtu.be/_TvfRleTht0" target="_blank" rel="noopener">하논코치 「초보자 필독 6가지 빌드업」</a></li>
+      <li>보드 사진을 누르면 원본 크기로 열림</li>
+    </ul>
   </header>
 
-  <nav class="chips" aria-label="빌드업 바로가기">
-    <a href="#pick" style="--c:var(--gold)"><i></i>상황별 선택</a>
-    <a href="#b1" style="--c:var(--b1)"><i></i>학살자</a>
-    <a href="#b2" style="--c:var(--b2)"><i></i>경호대</a>
-    <a href="#b3" style="--c:var(--b3)"><i></i>하이퍼팝</a>
-    <a href="#b4" style="--c:var(--b4)"><i></i>락</a>
-    <a href="#b5" style="--c:var(--b5)"><i></i>비치팝</a>
-    <a href="#b6" style="--c:var(--b6)"><i></i>K/DA</a>
+  <nav class="chips" aria-label="바로가기">
+    <a href="#pick" style="--c:var(--gold)"><i></i>덱 고르기</a>
+    <a href="#reroll" style="--c:var(--reroll)"><i></i>리롤덱 8</a>
+    <a href="#fast" style="--c:var(--fast)"><i></i>운영덱 6</a>
+    <a href="#value" style="--c:var(--value)"><i></i>밸류덱 2</a>
+    <a href="#tips" style="--c:var(--gold)"><i></i>꿀팁 9</a>
+    <a href="#etc" style="--c:var(--etc)"><i></i>기타 빌드업</a>
   </nav>
 
-  <h2 class="sec" id="pick">초반 상황별 선택</h2>
-  <div class="pick">
-    <a href="#b1" style="--c:var(--b1)"><div><div class="when">프론트맨+학살자 · 비에고 나옴</div><div class="then">→ <b>아무무·비에고·브라이어</b> 7렙 리롤</div></div></a>
-    <a href="#b1" style="--c:var(--b1)"><div><div class="when">프론트맨+학살자 · 비에고 안 나옴 / AP템</div><div class="then">→ 카타 AP → <b>알리·오로라</b> 8렙 리롤</div></div></a>
-    <a href="#b2" style="--c:var(--b2)"><div><div class="when">경호대 기물 잘 나옴</div><div class="then">→ <b>6경호대 레나타</b> 리롤 (레오나 없으면 티버)</div></div></a>
-    <a href="#b3" style="--c:var(--b3)"><div><div class="when">2-3까지 하이퍼팝 기물 잘 나옴</div><div class="then">→ <b>하이퍼팝 리롤</b> (세라핀 또는 스웨인)</div></div></a>
-    <a href="#b3" style="--c:var(--b3)"><div><div class="when">하이퍼팝 기물 안 나옴</div><div class="then">→ 유나라 구인수 → <b>8렙 7이온충격기</b></div></div></a>
-    <a href="#b4" style="--c:var(--b4)"><div><div class="when">초반 락 기물 잘 나옴</div><div class="then">→ 바루스/카밀 베인템 → <b>9렙 리롤 7락</b></div></div></a>
-    <a href="#b5" style="--c:var(--b5)"><div><div class="when">타릭·조이 나옴</div><div class="then">→ 애쉬 해금 → <b>블라디·탈리야</b> 해금 덱</div></div></a>
-    <a href="#b6" style="--c:var(--b6)"><div><div class="when">니코를 키울 수 있음</div><div class="then">→ <b>K/DA 15★ 리롤</b></div></div></a>
-    <a href="#b6" style="--c:var(--b6)"><div><div class="when">니코를 키울 수 없음</div><div class="then">→ <b>K/DA 운영덱</b> (스미치 또는 문도)</div></div></a>
+  <!-- ===================== 덱 고르기 ===================== -->
+  <h2 class="sec" id="pick" style="--c:var(--gold)">상황별 덱 고르기</h2>
+  <div class="box">
+    <ul class="pick">
+      <li style="--c:var(--reroll)"><a href="#r1">직스 2성 스타트, 하이퍼팝 기물이 잘 나옴 → <b>직스 리롤</b></a></li>
+      <li style="--c:var(--reroll)"><a href="#r2">니코 2성 스타트, 첫 증강이 URF나 K/DA 상징 → <b>니코 리롤</b></a></li>
+      <li style="--c:var(--reroll)"><a href="#r3">나서스·잭스·레나타 등 경호대 기물이 잘 나옴 → <b>레나타 &amp; 잭스 리롤</b></a></li>
+      <li style="--c:var(--reroll)"><a href="#r4">콜라보 족보에 일라오이, 이즈리얼이 잘 나옴 → <b>이즈 리롤</b></a></li>
+      <li style="--c:var(--reroll)"><a href="#r5">바드가 잘 나옴, 연구·프리즘 티켓 같은 리롤 증강 → <b>바드 리롤</b></a></li>
+      <li style="--c:var(--reroll)"><a href="#r6">크립에서 비에고가 나옴, 학살자 빌드업 → <b>비에고 &amp; 브라이어 리롤</b></a></li>
+      <li style="--c:var(--reroll)"><a href="#r7">카이사·드레이븐, 재주꾼 기물이 잘 나옴 → <b>드레이븐 &amp; 카이사 리롤</b></a></li>
+      <li style="--c:var(--reroll)"><a href="#r8">초반에 말자하가 나옴, 신동 빌드업 → <b>말자하 리롤</b></a></li>
+      <li style="--c:var(--fast)"><a href="#o1">무난하게 레벨업하는 판 → <b>클래식 진</b></a></li>
+      <li style="--c:var(--fast)"><a href="#o2">템이 많은 판, 돈 증강 있음 → <b>재즈 징크스</b></a></li>
+      <li style="--c:var(--fast)"><a href="#o3">수맹 증강, 상대가 원거리 딜러 위주 → <b>로크 &amp; 오로라</b></a></li>
+      <li style="--c:var(--fast)"><a href="#o4">AP템이 많음, 니코를 못 키운 K/DA → <b>아리 &amp; 멜</b></a></li>
+      <li style="--c:var(--fast)"><a href="#o5">초반 구인수의 격노검, 락·펜타킬 상징 → <b>베인</b></a></li>
+      <li style="--c:var(--fast)"><a href="#o6">베인 빌드업인데 AP템 1개 + 공지·모렐 재료 → <b>재즈 케일</b></a></li>
+      <li style="--c:var(--value)"><a href="#v1">체력 여유가 있고 고점을 노림 → <b>밸류덱 1: 매니저 제리</b></a></li>
+      <li style="--c:var(--value)"><a href="#v2">체력 한두 대 남은 반등 타이밍 → <b>밸류덱 2: 렐·블라디</b></a></li>
+      <li style="--c:var(--etc)"><a href="#x1">하이퍼팝 기물이 안 나옴, 유나라에게 구인수 → <b>7이온충격기</b></a></li>
+      <li style="--c:var(--etc)"><a href="#x2">타릭·조이가 나옴 → <b>비치팝 블라디·탈리야</b></a></li>
+    </ul>
   </div>
 
-  <!-- 1 학살자 -->
-  <section class="build" id="b1" style="--c:var(--b1)">
-    <h3><span class="no">01</span>학살자</h3>
-    <p class="cond"><b>조건</b> 초반에 프론트맨과 학살자를 함께 조합할 수 있을 때</p>
-    <div class="lbl">초반 빌드업</div>
-    <div class="units"><span class="u">카타리나</span><span class="u">세트</span><span class="u">케인</span><span class="u">엘리스</span><span class="u">이즈리얼</span></div>
-    <div class="syn">HEARTSTEEL 3 · 학살자 2 · 프론트맨 2</div>
-    <img class="shot" src="img/b1-build.png" alt="학살자 빌드업 배치도" loading="lazy">
-
-    <div class="branch">
-      <h4><span class="tag">1-1</span>비에고가 나온 경우</h4>
-      <ul class="tips"><li>비에고는 성장형이라 초반에 나와서 키울 수 있어야 성립합니다.</li></ul>
-      <div class="final">
-        <div class="lbl">최종 덱 · 7렙 리롤</div>
-        <div class="units"><span class="u">아무무<s>★3</s></span><span class="u">브라이어<s>★3</s></span><span class="u">비에고<s>★3</s></span><span class="u">가렌</span><span class="u">카밀</span><span class="u">케인</span><span class="u">요네</span><span class="u">야스오</span></div>
-        <div class="syn">학살자 6</div>
-        <img class="shot" src="img/b1-1.png" alt="아무무 비에고 브라이어 리롤덱 배치도" loading="lazy">
-      </div>
-    </div>
-
-    <div class="branch">
-      <h4><span class="tag">1-2</span>비에고 안 나옴 / AP템으로 가야 할 때</h4>
-      <ul class="tips"><li>기존 빌드업을 유지하고 카타리나에게 AP 아이템을 줍니다.</li></ul>
-      <div class="final">
-        <div class="lbl">최종 덱 · 8렙 리롤 「알리·오로라」 (배치 중요)</div>
-        <div class="units"><span class="u">알리스타<s>★2</s></span><span class="u">로크<s>★2</s></span><span class="u">오로라<s>★2</s></span><span class="u">갈리오</span><span class="u">스웨인</span><span class="u">바드</span><span class="u">멜</span><span class="u">파이크</span><span class="u q">미표기 기물</span></div>
-        <div class="syn">락 3 · 무법자 2 · 비전 마법사 2 · 프론트맨 2 · 신속타격대 2 · 재즈 2</div>
-        <img class="shot" src="img/b1-3.png" alt="알리 오로라 8렙 리롤 배치도" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <!-- 2 경호대 -->
-  <section class="build" id="b2" style="--c:var(--b2)">
-    <h3><span class="no">02</span>경호대</h3>
-    <p class="cond"><b>조건</b> 경호대 기물이 잘 나왔을 때 · 가장 간편하게 밀 수 있는 조합</p>
-    <div class="lbl">초반 빌드업</div>
-    <div class="units"><span class="u">나서스</span><span class="u">잭스</span><span class="u">레나타</span><span class="u">케넨</span><span class="u">릴리아</span></div>
-    <div class="syn">경호대 4</div>
-    <img class="shot" src="img/b2-build.png" alt="경호대 빌드업 배치도" loading="lazy">
-    <div class="shot-cap">영상 배치도에는 레나타가 중국어 이름(烈娜塔)으로 표시되어 있습니다.</div>
-    <div class="lbl">운영</div>
-    <ul class="tips">
-      <li>6렙에서 나서스·잭스·레나타를 3성으로 만듭니다.</li>
-      <li>7렙 도달 후 경호대 6을 맞춥니다.</li>
-      <li>레오나가 없으면 애니 2성에게 아이템을 하나 넣어 <b>티버</b>를 해금하고 경호대로 씁니다.</li>
+  <!-- ===================== 리롤덱 ===================== -->
+  <h2 class="sec" id="reroll" style="--c:var(--reroll)">1티어 리롤덱 8</h2>
+  <div class="box">
+    <ul>
+      <li>1·2코스트 리롤덱은 거의 모두 <b>세라핀</b>을 씀</li>
+      <li>세라핀 해금 조건: 2스테이지 공동 선택 전에 새로고침 4회</li>
+      <li>2코스트 리롤덱은 웬만하면 <b>6연패 후 3-2에 2성작</b>으로 반등 (연패 이자 극대화, 두 번째 공동 선택까지 원하는 템 확보)</li>
     </ul>
-    <div class="final">
-      <div class="lbl">최종 덱 · 6경호대 레나타 리롤</div>
-      <div class="units"><span class="u">나서스<s>★3</s></span><span class="u">잭스<s>★3</s></span><span class="u">레나타<s>★3</s></span><span class="u">케넨</span><span class="u">릴리아</span><span class="u">크산테</span><span class="u">레오나 / 티버</span></div>
-      <div class="syn">경호대 6 · 클래식 2 · K/DA 4★</div>
-      <img class="shot" src="img/b2-1.png" alt="6경호대 레나타 리롤덱 배치도" loading="lazy">
-      <div class="shot-cap">빨간 원: 레오나가 없으면 티버로 교체하는 자리</div>
-    </div>
-  </section>
+  </div>
 
-  <!-- 3 하이퍼팝 -->
-  <section class="build" id="b3" style="--c:var(--b3)">
-    <h3><span class="no">03</span>하이퍼팝</h3>
-    <p class="cond"><b>핵심</b> 이번 시즌 초반에 구인수를 가장 잘 쓰는 기물은 <b>직스</b></p>
-    <div class="lbl">초반 빌드업</div>
-    <div class="units"><span class="u">직스</span><span class="u">유나라</span><span class="u">코부코</span></div>
-    <ul class="tips"><li>코부코는 직스 2성에게 아이템을 하나 넣어야 해금됩니다.</li></ul>
-    <img class="shot" src="img/b3-build.png" alt="하이퍼팝 빌드업 배치도" loading="lazy">
-
-    <div class="branch">
-      <h4><span class="tag">A</span>2-3까지 하이퍼팝 기물이 잘 나온 경우</h4>
-      <ul class="tips">
-        <li>2-3까지 리롤을 4번 돌리면 세라핀이 해금됩니다.</li>
-        <li>4렙까지는 세라핀을 해금만 해 두고 직스·트리스타나·룰루·코부코를 씁니다.</li>
-        <li>5렙부터 세라핀을 투입합니다. 세라핀 대신 스웨인도 되며, 스웨인이 더 좋습니다.</li>
-        <li>3성 기물이 4개가 되면 세라핀이 슈퍼스타로 변신합니다. 3성 4개를 완성한 뒤 레벨업을 밉니다.</li>
-      </ul>
-      <img class="shot" src="img/b3-1.png" alt="하이퍼팝 4렙 구간 배치도" loading="lazy">
-      <div class="shot-cap">4렙까지: 세라핀 해금만 해 두고 하이퍼팝 기물로 버팁니다.</div>
-      <div class="final">
-        <div class="lbl">최종 덱 · 하이퍼팝 리롤</div>
-        <div class="units"><span class="u">코부코<s>★3</s></span><span class="u">직스<s>★3</s></span><span class="u">세라핀<s>★3</s></span><span class="u">룰루<s>★3</s></span><span class="u">티모<s>★3</s></span><span class="u">트리스타나</span><span class="u">스웨인</span></div>
-        <div class="syn">하이퍼팝 5 · 비전 마법사 2 · 프론트맨 2</div>
-        <img class="shot" src="img/b3-2.png" alt="하이퍼팝 리롤덱 배치도" loading="lazy">
-      </div>
-    </div>
-
-    <div class="branch">
-      <h4><span class="tag">B</span>하이퍼팝 기물이 안 나오는 경우 → 이온충격기</h4>
-      <ul class="tips">
-        <li>유나라에게 구인수를 주고 빌드업합니다. (유나라★2, 직스, 애니, 엘리스)</li>
-        <li>리롤하지 않고 레벨업을 밀어 8렙에 도달합니다.</li>
-      </ul>
-      <img class="shot" src="img/b3-3.png" alt="이온충격기 빌드업 배치도" loading="lazy">
-      <div class="final">
-        <div class="lbl">최종 덱 · 8렙 7이온충격기 (배치 중요)</div>
-        <div class="units"><span class="u">티버</span><span class="u">쉬바나</span><span class="u">애니</span><span class="u">그웬</span><span class="u">레오나</span><span class="u">오로라</span><span class="u">엘리스</span><span class="u">징크스</span><span class="u">미스 포츈</span></div>
-        <div class="syn">Ionic Spark 7 · 스타 제조기 2 · 경호대 2 · 프론트맨 2</div>
-        <img class="shot" src="img/b3-4.png" alt="7이온충격기 조합 배치도" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 락 -->
-  <section class="build" id="b4" style="--c:var(--b4)">
-    <h3><span class="no">04</span>락</h3>
-    <p class="cond"><b>조건</b> 초반에 락 기물이 잘 나왔을 때</p>
-    <div class="lbl">초반 빌드업</div>
-    <div class="units"><span class="u">카밀</span><span class="u">올라프</span><span class="u">타릭</span><span class="u">바루스</span><span class="u">이즈리얼</span><span class="u q">미표기 기물</span></div>
-    <div class="syn">락 3</div>
-    <ul class="tips">
-      <li>바루스에게 베인 아이템을 주고 빌드업합니다.</li>
-      <li>카밀이 2성이 되면 카밀이 훨씬 좋으므로 아이템을 카밀에게 넘깁니다.</li>
+  <section class="deck" id="r1" style="--c:var(--reroll)">
+    <h3><span class="no">R1</span>직스 리롤 (하이퍼팝)</h3>
+    <a class="shot" href="img/v2/zyx.webp" target="_blank" rel="noopener"><img src="img/v2/zyx.webp" alt="직스 리롤 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>직스 2성으로 시작했을 때</li>
+      <li>공짜 리롤이 있는 조작 맵이거나 첫 증강이 리롤 관련일 때</li>
+      <li>PBE 1티어 리롤덱이며 한 번 너프된 뒤에도 강함. 난이도도 쉬움</li>
     </ul>
-    <img class="shot" src="img/b4-build.png" alt="락 빌드업 배치도" loading="lazy">
-    <div class="final">
-      <div class="lbl">최종 덱 · 해금으로 8렙을 넘기고 9렙 리롤</div>
-      <div class="units"><span class="u">쉬바나</span><span class="u">파이크</span><span class="u">베인</span><span class="u">로크</span><span class="u">카밀</span><span class="u">사미라</span><span class="u">스웨인</span><span class="u">올라프</span><span class="u">바루스</span><span class="u q">미표기 기물</span></div>
-      <div class="syn">락 7 · Trickshot 2 · 무법자 2 · 프론트맨 2 · 쉬바나는 다른 탱커로 대체 가능</div>
-      <img class="shot" src="img/b4-1.png" alt="7락 9렙 리롤 배치도" loading="lazy">
-    </div>
-  </section>
-
-  <!-- 5 비치팝 -->
-  <section class="build" id="b5" style="--c:var(--b5)">
-    <h3><span class="no">05</span>비치팝</h3>
-    <p class="cond"><b>조건</b> 타릭과 조이가 나왔을 때</p>
-    <div class="lbl">초반 빌드업</div>
-    <div class="units"><span class="u">올라프</span><span class="u">타릭</span><span class="u">조이<s>★2</s></span><span class="u">애쉬</span></div>
-    <div class="syn">비치팝 3 · 아이템 2개를 넣어 애쉬 해금</div>
-    <img class="shot" src="img/b5-build.png" alt="비치팝 빌드업 배치도" loading="lazy">
-    <div class="lbl">해금 순서</div>
-    <ul class="tips">
-      <li><b>블라디미르:</b> 8렙에서 메인 탱커 혼자 서고 1열·2열을 모두 비웁니다.</li>
-      <li><b>탈리야:</b> (비치팝) 악기 주변에 1~5코스트 챔피언을 하나씩 둘러 배치합니다.</li>
-      <li>8렙 리롤은 해금 전에 해도 괜찮습니다.</li>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>3성: 코부코, 직스, 세라핀, 룰루, 트리스타나</li>
+      <li>2성: 티모, 스웨인</li>
+      <li>해금 기물: 코부코, 룰루, 트리스타나, 티모</li>
+      <li>시너지: 하이퍼팝 5, 비전 마법사 2, 프론트맨 2</li>
     </ul>
-    <div class="final">
-      <div class="lbl">최종 덱 · 블라디 → 탈리야 해금</div>
-      <div class="units"><span class="u">자크</span><span class="u">애니</span><span class="u">브라움</span><span class="u">타릭</span><span class="u">블라디미르</span><span class="u">탈리야</span><span class="u">유미</span></div>
-      <div class="syn">전쟁기계 4 · 비치팝 3 · 앙코르 2 · 비전 마법사 2 · Illbeats 2</div>
-      <img class="shot" src="img/b5-1.png" alt="블라디미르 탈리야 해금 덱 배치도" loading="lazy">
-    </div>
+    <h4>아이템</h4>
+    <ul>
+      <li>메인 딜: 직스</li>
+      <li>서브 딜: 세라핀 (치감·마깎 같은 보조 딜템)</li>
+      <li>메인 탱: 코부코</li>
+      <li>티모가 2성이 되면 티모에게 모렐·공지를 넘기고, 보건·방파 같은 메인 딜템은 세라핀에게 줌</li>
+    </ul>
+    <h4>운영</h4>
+    <ul>
+      <li>코부코는 <b>직스 2성에 아이템을 넣으면</b> 해금되므로 크립 라운드에서 미리 넣어 둠</li>
+      <li>세라핀 업그레이드를 위해 <b>3성 최소 4개</b> 필요. 코부코·직스·세라핀 고정, 룰루와 트리스타나 중 하나 추가 (버프를 주는 룰루 추천)</li>
+      <li>3성 완성 후 레벨업하며 해금된 티모 투입</li>
+    </ul>
+    <h4>초반 빌드업 (하논코치)</h4>
+    <ul>
+      <li>직스, 유나라, 코부코로 시작. 이번 시즌 초반에 구인수를 가장 잘 쓰는 기물은 직스</li>
+      <li>4렙까지는 세라핀을 해금만 해 두고 직스·트리스타나·룰루·코부코로 버팀</li>
+      <li>5렙부터 세라핀 투입. 세라핀 대신 스웨인도 가능</li>
+      <li>3성 4개가 되면 세라핀이 슈퍼스타로 변신하므로, 3성 4개 완성 후 레벨업</li>
+      <li>2-3까지 하이퍼팝 기물이 안 나오면 <a href="#x1">7이온충격기</a>로 전환</li>
+    </ul>
   </section>
 
-  <!-- 6 KDA -->
-  <section class="build" id="b6" style="--c:var(--b6)">
-    <h3><span class="no">06</span>K/DA</h3>
-    <p class="cond"><b>핵심</b> 니코는 적 챔피언을 처치할 때마다 AP를 영구적으로 쌓습니다.</p>
-    <div class="lbl">초반 빌드업</div>
-    <div class="units"><span class="u">니코<s>★2</s></span><span class="u">릴리아<s>★2</s></span><span class="u">그라가스</span><span class="u">케넨</span></div>
-    <div class="syn">K/DA 5★</div>
-    <img class="shot" src="img/b6-build.png" alt="K/DA 빌드업 배치도" loading="lazy">
-
-    <div class="branch">
-      <h4><span class="tag">6-1</span>니코를 키울 수 있을 때 → 리롤덱</h4>
-      <ul class="tips">
-        <li>2-3에 세라핀을 해금합니다.</li>
-        <li>5~6렙에서 리롤해 3성을 완성한 뒤 레벨업을 밉니다.</li>
-      </ul>
-      <div class="final">
-        <div class="lbl">최종 덱 · K/DA 리롤</div>
-        <div class="units"><span class="u">그라가스<s>★3</s></span><span class="u">릴리아<s>★3</s></span><span class="u">니코<s>★3</s></span><span class="u">세라핀<s>★3</s></span><span class="u">에코</span><span class="u">레오나</span><span class="u">이블린</span><span class="u">카이사</span></div>
-        <div class="syn">K/DA 15★ · 경호대 2 · 전쟁기계 2 · 신동 2</div>
-        <img class="shot" src="img/b6-1.png" alt="K/DA 리롤덱 배치도" loading="lazy">
-      </div>
-    </div>
-
-    <div class="branch">
-      <h4><span class="tag">6-2</span>니코를 키울 수 없을 때 → 운영덱</h4>
-      <ul class="tips">
-        <li>리롤하지 않고 레벨업을 밀면서 덱을 구성합니다.</li>
-        <li>스미치는 9렙에 넣습니다. 스미치가 더 좋지만 문도로 대체해도 됩니다.</li>
-      </ul>
-      <div class="final">
-        <div class="lbl">최종 덱 · K/DA 운영</div>
-        <div class="units"><span class="u">스미치 / 문도</span><span class="u">레오나<s>★2</s></span><span class="u">아리<s>★2</s></span><span class="u">멜<s>★2</s></span><span class="u">가렌</span><span class="u">크산테</span><span class="u">스웨인</span><span class="u">갈리오</span><span class="u">비에고</span></div>
-        <div class="syn">안무가 3 · 경호대 2 · 학살자 2 · 비전 마법사 2 · 프론트맨 2 · 재즈 2 · K/DA 4★</div>
-        <img class="shot" src="img/b6-2.png" alt="K/DA 운영덱 배치도" loading="lazy">
-      </div>
-    </div>
+  <section class="deck" id="r2" style="--c:var(--reroll)">
+    <h3><span class="no">R2</span>니코 리롤 (K/DA)</h3>
+    <a class="shot" href="img/v2/neeko.webp" target="_blank" rel="noopener"><img src="img/v2/neeko.webp" alt="니코 리롤 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>니코 2성으로 시작했을 때</li>
+      <li>첫 증강에서 URF나 K/DA 상징을 먹었을 때 고정하면 1등까지 가능</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>3성: 니코, 세라핀, 그라가스, 릴리아</li>
+      <li>2성: 레오나, 이블린(해금), 에코, 카이사</li>
+      <li>시너지: K/DA 15, 경호대 2, 전쟁기계 2, 신동 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>메인 딜: 니코</li>
+      <li>서브 딜: 세라핀. 스킬 모션이 길어 마나템 없어도 됨. 공지·모렐 먼저, 마나템은 후순위</li>
+      <li>메인 탱: 그라가스. 릴리아가 먼저 3성이 되면 릴리아에게 줬다가 그라가스 3성 때 넘김</li>
+      <li>K/DA 상징은 세라핀에게</li>
+    </ul>
+    <h4>운영</h4>
+    <ul>
+      <li>니코는 모습만 바뀐 전 시즌 베이가. <b>막타를 칠 때마다 AP가 영구히 올라가므로</b> 초반 연승이 유리</li>
+      <li>세라핀 해금 필수, 3성 4개(그라가스·릴리아·니코·세라핀) 필수</li>
+      <li>3성 완성 후 레벨업하며 에코 등 K/DA 챔피언만 추가</li>
+    </ul>
+    <h4>초반 빌드업 (하논코치)</h4>
+    <ul>
+      <li>니코 2성, 릴리아 2성, 그라가스, 케넨으로 K/DA 5 시작</li>
+      <li>2-3에 세라핀 해금, 5~6렙에서 리롤해 3성 완성 후 레벨업</li>
+      <li>니코를 키울 수 없는 판이면 <a href="#o4">아리 &amp; 멜</a>로 전환</li>
+    </ul>
   </section>
 
-  <p class="note">배치도 이미지는 영상 화면을 캡처한 것입니다(출처: 하논코치 유튜브, DataTFT 배치도). 「미표기 기물」은 배치도에 이름표가 없어 확인하지 못한 기물입니다. 시너지 수치는 영상 화면에 표시된 값입니다.</p>
+  <section class="deck" id="r3" style="--c:var(--reroll)">
+    <h3><span class="no">R3</span>레나타 &amp; 잭스 리롤 (6경호대)</h3>
+    <a class="shot" href="img/v2/renata.webp" target="_blank" rel="noopener"><img src="img/v2/renata.webp" alt="레나타 잭스 리롤 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>경호대 기물(나서스·잭스·레나타)이 잘 나왔을 때</li>
+      <li>가장 간편하게 굴릴 수 있는 조합. 전 시즌 카서스 리롤과 같은 느낌</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>3성: 잭스, 나서스, 레나타 글라스크</li>
+      <li>2성: 레오나, 릴리아, 케넨, 크산테</li>
+      <li>3성 완성 후 레벨업하면 고유 시너지가 있는 가렌 추가가 국룰</li>
+      <li>시너지: 경호대 6, K/DA 4, 클래식 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>레나타: AP 메인 딜템</li>
+      <li>잭스: 쇼진·피바·거결 고정. 스킬이 공속 증가라 쇼진은 거의 필수</li>
+      <li>나서스: 6경호대로 방마저가 충분하므로 치감·마깎 같은 서브 방템. 특히 <b>이온 충격기는 꼭</b> (마깎을 공지로 쓰면 레나타 템 자리가 애매해짐)</li>
+    </ul>
+    <h4>운영</h4>
+    <ul>
+      <li>애매하게 이기고 지기보다 확실히 6연패 후 3-2에 2성작하며 반등</li>
+    </ul>
+    <h4>초반 빌드업 (하논코치)</h4>
+    <ul>
+      <li>나서스, 잭스, 레나타, 케넨, 릴리아로 경호대 4 시작</li>
+      <li>6렙에서 나서스·잭스·레나타 3성, 7렙에서 경호대 6</li>
+      <li>레오나가 없으면 애니 2성에 아이템을 넣어 티버를 해금하고 경호대로 사용</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="r4" style="--c:var(--reroll)">
+    <h3><span class="no">R4</span>이즈 리롤</h3>
+    <a class="shot" href="img/v2/ez.webp" target="_blank" rel="noopener"><img src="img/v2/ez.webp" alt="이즈 리롤 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>콜라보 족보에서 일라오이를 주는 판</li>
+      <li>콜라보가 아니어도 일라오이가 잘 뜰 때</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>3성: 나서스, 이즈리얼, 루시안 (<b>6렙</b>에 완성)</li>
+      <li>2성: 갈리오, 세트, 크산테, 진, 유미</li>
+      <li>일라오이가 있으면 갈리오를 빼고 일라오이 투입 (재즈를 많이 켜는 조합이 아니라 무관)</li>
+      <li>시너지: 앙코르 4, HEARTSTEEL 3, 경호대 2, 클래식 2, 프론트맨 2, 재즈 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>메인 딜: 이즈리얼. 남은 한 자리는 라위보다 <b>방파</b>가 훨씬 셈 (3성이라 기본 공격력이 높고, 마나통이 작아 방파 중첩 유지)</li>
+      <li>서브 딜: 루시안</li>
+      <li>메인 탱: 나서스 (일라오이 3성보다 단단함)</li>
+    </ul>
+    <h4>운영</h4>
+    <ul>
+      <li>3 HEARTSTEEL로 얻는 스킬 업그레이드는 이즈리얼에게</li>
+      <li>3성 완성 후 레벨업하며 진·유미를 넣어 4앙코르</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="r5" style="--c:var(--reroll)">
+    <h3><span class="no">R5</span>바드 리롤</h3>
+    <a class="shot" href="img/v2/bard.webp" target="_blank" rel="noopener"><img src="img/v2/bard.webp" alt="바드 리롤 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>바드가 정말 잘 나오거나 연구·프리즘 티켓 같은 강한 리롤 증강을 먹었을 때</li>
+      <li>맞추면 매우 세지만 바드가 재즈 기물이라 밸류덱·운영덱이 모두 가져가서 경쟁이 심함</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>3성: 바드, 아무무</li>
+      <li>2성: 크산테, 스웨인, 잭스, 갈리오, 멜</li>
+      <li>시너지: 비전 마법사 2, 경호대 2, 프론트맨 2, 재즈 2, 신속타격대 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>바드: <b>내셔·보건·방파</b> 3신기 고정 (치명타 확률 100%). 구인수·쇼진은 특히 약함</li>
+      <li>바드는 신속타격대로 공속이 높아 공속템은 웬만하면 주지 않음</li>
+      <li>서브 딜: 멜 / 메인 탱: 아무무</li>
+    </ul>
+    <h4>운영</h4>
+    <ul>
+      <li>아무무는 이모코어 기믹으로 <b>근처에 기물이 없을 때 방마저 상승</b>. 다른 기물을 붙여 두지 않기</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="r6" style="--c:var(--reroll)">
+    <h3><span class="no">R6</span>비에고 &amp; 브라이어 리롤 (6학살자)</h3>
+    <a class="shot" href="img/v2/viego.webp" target="_blank" rel="noopener"><img src="img/v2/viego.webp" alt="비에고 브라이어 리롤 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>크립에서 비에고가 한 장 나왔으면 바로 고정해도 됨</li>
+      <li>비에고는 성장형 챔피언이라 초반에 나오면 스노우볼이 굴러감</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>3성: 비에고, 브라이어, 아무무 (7렙 리롤)</li>
+      <li>2성: 가렌, 케인, 요네, 카밀, 야스오(해금)</li>
+      <li>시너지: 학살자 6, 안무가 2, HEARTSTEEL 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>비에고: 스킬 딜러라 <b>인피 필수</b> + 정손·밤끝 (밤끝이 없으면 스테락)</li>
+      <li>브라이어: 피바·거결·스테락 (브루저 국룰 3신기)</li>
+      <li>메인 탱: 아무무 / 서브 방템: 가렌</li>
+    </ul>
+    <h4>운영</h4>
+    <ul>
+      <li>비에고·브라이어는 이 덱이 아니면 거의 안 써서 3성이 잘 나옴. 비에고는 7펜타킬·안무가 조합에서 가끔 가져가고 브라이어는 아무도 안 씀</li>
+    </ul>
+    <h4>초반 빌드업 (하논코치)</h4>
+    <ul>
+      <li>카타리나, 세트, 케인, 엘리스, 이즈리얼로 HEARTSTEEL 3·학살자 2·프론트맨 2 시작</li>
+      <li>초반에 프론트맨과 학살자를 함께 조합할 수 있을 때 사용</li>
+      <li>비에고가 안 나오거나 AP템으로 가야 하면 카타리나에게 AP템을 주고 <a href="#o3">로크 &amp; 오로라</a>로 전환</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="r7" style="--c:var(--reroll)">
+    <h3><span class="no">R7</span>드레이븐 &amp; 카이사 리롤</h3>
+    <a class="shot" href="img/v2/draven.webp" target="_blank" rel="noopener"><img src="img/v2/draven.webp" alt="드레이븐 카이사 리롤 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>PBE에서는 드레이븐 &amp; 비에고 버전을 더 많이 하지만 도태된 버전. 이 카이사 버전이 더 좋고 통계도 훨씬 좋음</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>3성: 드레이븐, 카이사, 브라움</li>
+      <li>2성: 트위스티드 페이트, 그라가스, 사미라(해금), 릴리아, 레오나</li>
+      <li>시너지: K/DA 9, 재주꾼 4, 경호대 2, 일류 비트 2, 전쟁기계 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>드레이븐: 마나템 + 인피</li>
+      <li>카이사: 지속 딜러라 구인수·크라켄·총검</li>
+      <li>메인 탱: 브라움</li>
+      <li>트위스티드 페이트가 치감을 주므로 치감 아이템은 후순위</li>
+    </ul>
+    <h4>운영</h4>
+    <ul>
+      <li>이번 시즌 경호대는 <b>경호대 챔피언이 죽으면 다른 아군의 방마저 효과가 사라짐</b>. 경호대가 메인 탱커가 아닐 때는 뒷줄로 내려 오래 살리기</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="r8" style="--c:var(--reroll)">
+    <h3><span class="no">R8</span>말자하 리롤 (5신동)</h3>
+    <a class="shot" href="img/v2/malz.webp" target="_blank" rel="noopener"><img src="img/v2/malz.webp" alt="말자하 리롤 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>초반에 말자하가 한 장 나왔거나 신동 빌드업을 할 때</li>
+      <li>알룬 해금 조건이 <b>신동 또는 HEARTSTEEL 기물 4개</b>라 자연스럽게 해금됨</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>3성: 말자하, 아무무, 에코</li>
+      <li>2성: 알룬(해금), 문도 박사, 브라움, 니코, 럭스</li>
+      <li>시너지: 신동 5, 전쟁기계 2, 매니저 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>메인 딜: 말자하. 자체 마깎이 있어 공지는 필요 없음</li>
+      <li>서브 딜: 알룬</li>
+      <li>메인 탱: 아무무나 에코 중 먼저 3성이 된 쪽 (아무무가 더 단단함)</li>
+      <li>에코는 5신동을 받아도 기물 자체가 약함. 에코에게 방템을 준다면 정령의 형상 자리에 적투</li>
+    </ul>
+    <a class="top-link" href="#top">맨 위로 ↑</a>
+  </section>
+
+  <!-- ===================== 운영덱 ===================== -->
+  <h2 class="sec" id="fast" style="--c:var(--fast)">1티어 운영덱 6</h2>
+  <div class="box">
+    <ul>
+      <li>9렙에서 <b>스미치</b>를 해금해 넣을 수 있는 덱이 많음</li>
+      <li>스미치 해금 조건: 고유 특성이 아닌 특성 9개 이상 활성화 + 9레벨</li>
+    </ul>
+  </div>
+
+  <section class="deck" id="o1" style="--c:var(--fast)">
+    <h3><span class="no">O1</span>클래식 진</h3>
+    <a class="shot" href="img/v2/jin.webp" target="_blank" rel="noopener"><img src="img/v2/jin.webp" alt="클래식 진 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>PBE 운영덱 GOAT. 지금은 압도적 0티어이고 웬만한 밸류덱보다 셈</li>
+      <li>쓰레쉬가 5코스트 탱커급이라 본서버에서 너프될 가능성이 높음. 그래도 1~2티어 예상</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>2성: 진, 쓰레쉬(해금), 블라디미르(해금), 갈리오, 크산테, 나서스, 루시안, 멜</li>
+      <li>9렙: 스타 제조기 하나만 넣어도 스미치 해금 → 스미치 투입</li>
+      <li>시너지: 클래식 4, 비전 마법사 2, 경호대 2, 앙코르 2, 프론트맨 2, 재즈 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>진: 인피 고정 + 방파가 아닌 <b>총검</b>. 클래식 시너지에 피해 증폭이 있어 깡 공격력을 올리는 총검이 가장 효율적</li>
+      <li>블라디미르: 보건이나 깡딜템이 아니라 <b>마나템 2개 + 치감</b>. 쌍블루가 최고, 안 되면 적투 하나</li>
+      <li>멜: 마깎 / 쓰레쉬: 국룰 방템</li>
+    </ul>
+    <h4>운영</h4>
+    <ul>
+      <li>운영덱이면서 9렙 스미치로 밸류덱도 되어 고점이 높음</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="o2" style="--c:var(--fast)">
+    <h3><span class="no">O2</span>재즈 징크스</h3>
+    <a class="shot" href="img/v2/jinx.webp" target="_blank" rel="noopener"><img src="img/v2/jinx.webp" alt="재즈 징크스 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>템이 많은 판. 캐리가 셋이라 템이 아무리 많아도 소화 가능</li>
+      <li>4코스트를 4개나 쓰는 덱이라 <b>돈 증강 하나는 필수</b></li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>2성: 징크스(해금), 유미, 멜, 쉬바나, 갈리오, 브라움, 애니, 루시안</li>
+      <li>9렙: 기본 조합만으로 스미치 자동 해금 → 레벨업 후 스미치 투입</li>
+      <li>시너지: Ionic Spark 3, 비전 마법사 2, 앙코르 2, 프론트맨 2, 스타 제조기 2, 일류 비트 2, 재즈 2, 전쟁기계 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>AD템: 징크스</li>
+      <li>AP 메인 딜템: 유미 / AP 서브 딜템: 멜</li>
+      <li>방템: 쉬바나</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="o3" style="--c:var(--fast)">
+    <h3><span class="no">O3</span>로크 &amp; 오로라 (알리·오로라)</h3>
+    <a class="shot" href="img/v2/rok.webp" target="_blank" rel="noopener"><img src="img/v2/rok.webp" alt="로크 오로라 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>수맹 증강을 먹었을 때 고정하면 좋음</li>
+      <li>다른 유저들이 브루저보다 원거리 딜러를 많이 쓸 때 강함</li>
+      <li>덱 값이 매우 비싸서 돈 증강이 없으면 불가</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>2성: 로크, 오로라, 알리스타(해금), 파이크(해금), 갈리오, 스웨인, 바드, 멜 (8렙 리롤로 알리스타·로크·오로라 2성)</li>
+      <li>시너지: 락 3, 비전 마법사 2, 프론트맨 2, 재즈 2, 무법자 2, 신속타격대 2</li>
+    </ul>
+    <h4>운영</h4>
+    <ul>
+      <li>알리스타는 전 시즌 감시자 같은 느낌. <b>배치를 고정해야 암살자 메커니즘으로 상대 딜러를 암살</b>함</li>
+      <li>사진은 상대가 왼쪽에 있다고 가정한 배치. 상대가 오른쪽이면 알리스타·로크·오로라 위치만 반대로</li>
+      <li>파이크 해금 조건: <b>7렙에서 85골드 이상 보유</b>. 레벨업을 미리 눌러 버리면 해금 못 하니 주의</li>
+      <li>하논코치 루트: 학살자 빌드업에서 비에고가 안 나오면 카타리나에게 AP템을 주고 이 덱으로 전환</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="o4" style="--c:var(--fast)">
+    <h3><span class="no">O4</span>아리 &amp; 멜 (K/DA 운영)</h3>
+    <a class="shot" href="img/v2/ari.webp" target="_blank" rel="noopener"><img src="img/v2/ari.webp" alt="아리 멜 8렙 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>AP템이 많을 때</li>
+      <li>K/DA 빌드업에서 니코를 키울 수 없을 때</li>
+      <li>덱 값이 비싸서 돈 증강 하나는 필수</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>8렙 2성: 아리, 멜, 레오나, 가렌, 스웨인, 크산테, 갈리오, 바드</li>
+      <li>9렙: 매니저 기물을 아무거나 넣어 스미치 해금 → <b>바드·매니저를 빼고 스미치·비에고</b> 투입하면 시너지가 딱 맞음 (안무가 3, 학살자 2)</li>
+      <li>시너지(8렙): K/DA 4, 비전 마법사 2, 경호대 2, 안무가 2, 프론트맨 2, 재즈 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>메인 딜: 아리 / 서브 딜: 멜</li>
+      <li>레오나: 경호대와 앞라인 기물이 많아서 가고일보다 <b>워모그·수맹</b>이 효율적. 스킬에 마저 감소가 있어 빨리 쓰는 게 좋으므로 구원보다 수맹</li>
+    </ul>
+    <h4>초반 빌드업 (하논코치)</h4>
+    <ul>
+      <li>니코 리롤과 같은 K/DA 빌드업에서 리롤하지 않고 레벨업하며 구성</li>
+      <li>9렙 자리는 스미치가 가장 좋고, 문도로 대체 가능</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="o5" style="--c:var(--fast)">
+    <h3><span class="no">O5</span>베인 (구인수 빌드업)</h3>
+    <a class="shot" href="img/v2/vayne.webp" target="_blank" rel="noopener"><img src="img/v2/vayne.webp" alt="베인 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>초반에 구인수의 격노검만 나오면 가능</li>
+      <li>다른 운영덱보다 경쟁이 덜하고 <b>자크·파이크·베인이 해금 기물이라 한 장씩 공짜</b>로 받아 완성 부담이 적음</li>
+      <li>구인수 빌드업 중 락 상징이나 펜타킬 상징이 뜨면 7락·7펜타킬이 더 좋음</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>2성: 베인(해금), 자크(해금), 파이크(해금), 올라프, 브라움, 요릭, 나르, 드레이븐, 트위스티드 페이트</li>
+      <li>트위스티드 페이트가 나오기 전까지는 사미라로 파이크 무법자·베인 재주꾼 효과를 받음</li>
+      <li>시너지: 재주꾼 4, 전쟁기계 4, 펜타킬 3, 락 3, 일류 비트 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>메인 딜: 베인 (구인수 빌드업에서 넘겨받음)</li>
+      <li>자크: 전쟁기계 + 스킬 내구력이 있어 정령의 형상보다 <b>워모그</b>가 효율적</li>
+      <li>파이크: 도적의 장갑 하나</li>
+      <li>트위스티드 페이트가 치감을 주므로 치감 불필요</li>
+    </ul>
+    <h4>7락 변형 (하논코치)</h4>
+    <ul>
+      <li>초반 락 기물(카밀·올라프·타릭·바루스·이즈리얼)이 잘 나오면 바루스에게 베인 아이템을 주고 빌드업</li>
+      <li>카밀이 2성이 되면 아이템을 카밀에게 넘김</li>
+      <li>해금으로 8렙을 넘기고 9렙에서 리롤해 7락 (쉬바나·파이크·베인·로크·카밀·사미라·스웨인·올라프·바루스)</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="o6" style="--c:var(--fast)">
+    <h3><span class="no">O6</span>재즈 케일</h3>
+    <a class="shot" href="img/v2/kayle.webp" target="_blank" rel="noopener"><img src="img/v2/kayle.webp" alt="재즈 케일 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>베인 덱과 빌드업·완성 기물이 거의 같음</li>
+      <li><b>AP템 1개 + 공지·모렐 재료</b>가 있으면 케일, 아니면 베인</li>
+      <li>스미치를 쓸 수 있어 9렙까지 가면 베인 덱보다 셈</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>2성: 케일(해금), 스미치(해금), 올라프, 갈리오, 스웨인, 요릭, 바드, 카밀, 멜</li>
+      <li>시너지: 재즈 3, 펜타킬 3, 락 3, 비전 마법사 2, 프론트맨 2, 전쟁기계 2, 학살자 2, 신속타격대 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>메인 딜: 케일 / 서브 딜: 멜 / 메인 탱: 요릭</li>
+    </ul>
+    <h4>운영</h4>
+    <ul>
+      <li>9렙의 고점이 높으므로 여유가 있으면 <b>바드 스킬을 경험치 쌀먹으로 바꿔</b> 9렙을 노림</li>
+    </ul>
+    <a class="top-link" href="#top">맨 위로 ↑</a>
+  </section>
+
+  <!-- ===================== 밸류덱 ===================== -->
+  <h2 class="sec" id="value" style="--c:var(--value)">밸류덱 2</h2>
+  <div class="box">
+    <ul>
+      <li>이번 시즌 밸류덱은 버전만 8개쯤 있음</li>
+      <li>PBE에서 가장 많이 쓰였고 통계도 가장 좋은 두 가지만 정리</li>
+    </ul>
+  </div>
+
+  <section class="deck" id="v1" style="--c:var(--value)">
+    <h3><span class="no">V1</span>매니저 제리 (문도)</h3>
+    <a class="shot" href="img/v2/val1.webp" target="_blank" rel="noopener"><img src="img/v2/val1.webp" alt="밸류덱 버전1 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>가장 무난한 밸류덱이면서 고점도 가장 높음</li>
+      <li>문도 박사는 전 시즌 마오카이 같은 <b>성장형 5코스트 탱커</b>라 분기점을 넘기면 죽지 않음</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>2성: 문도 박사, 제리, 누누와 윌럼프, 바이, 레오나, 잭스, 그라가스, 갈리오, 바드</li>
+      <li>스미치 버전: 누누 자리에 세트를 넣어 스미치 해금 → 그라가스를 빼고 스미치 투입</li>
+      <li>시너지: K/DA 4, 신속타격대 3, EDM 2, 경호대 2, 프론트맨 2, 재즈 2, 전쟁기계 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>문도 박사: <b>워모그·가고일·굳심</b>이 최고. 가고일 대신 가시 갑옷도 가능</li>
+      <li>AP 광역기에는 거의 안 죽고 AD 포커싱에만 죽으므로 가시 갑옷이나 가고일 중 하나는 필수</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="v2" style="--c:var(--value)">
+    <h3><span class="no">V2</span>렐 · 블라디 (가성비 밸류)</h3>
+    <a class="shot" href="img/v2/val2.webp" target="_blank" rel="noopener"><img src="img/v2/val2.webp" alt="밸류덱 버전2 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul>
+      <li>체력이 한두 대 남은 반등 타이밍</li>
+      <li>문도 버전이 고점은 더 높지만 분기점까지 시간이 필요함. 이 덱은 맞추자마자 바로 셈</li>
+      <li>블라디미르를 한 장 공짜로 주고, 빌드업 때 쓰던 앞라인 2·3코스트를 살려 돈 절약</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>2성: 렐, 블라디미르(해금), 스미치(해금), 제리, 크산테, 나서스, 갈리오, 스웨인, 바드</li>
+      <li>기본 시너지가 8개라 스미치 해금이 안 되면 <b>제리를 빼고 로크 같은 락 기물</b>을 넣어 해금한 뒤 다시 제리·스미치 투입</li>
+      <li>시너지: 재즈 3, 비전 마법사 2, 경호대 2, 클래식 2, 프론트맨 2, 신속타격대 2</li>
+    </ul>
+    <h4>아이템</h4>
+    <ul>
+      <li>렐: 문도처럼 구원보다 <b>굳심</b>. 스킬이 보호막이라 체력이 잘 안 닳고, 고유 시너지 비트의 대가로 체력이 50%까지 떨어지면 다시 풀피가 됨</li>
+    </ul>
+    <a class="top-link" href="#top">맨 위로 ↑</a>
+  </section>
+
+  <!-- ===================== 꿀팁 ===================== -->
+  <h2 class="sec" id="tips" style="--c:var(--gold)">시즌 시작 전 꿀팁 9</h2>
+  <div class="box">
+    <ul>
+      <li><b>해금 기물 보정:</b> 해금 기물은 사지 않으면 상점 등장 확률이 낮아짐. 실수로 해금한 고코스트 기물이 리롤 기대값을 떨어뜨리지 않게 하는 장치</li>
+      <li><b>트루 데미지(도박 시너지):</b> 질 것 같으면 B, 이길 것 같으면 A로 승패를 맞춰야 함. 보상은 턴 기준으로 받을지 말지 정하므로 스택 계산과 보상 구간을 미리 외워 둘 것</li>
+      <li><b>성장형 챔피언:</b> 니코(1코 AP), 코부코(1코 탱커, 직스 2성으로 해금), 비에고(3코 AD 브루저), 문도(5코 탱커, 메인 딜러에게 피해 증폭 5%). 성장형 리롤덱은 모두 1티어</li>
+      <li><b>세라핀 해금:</b> 2스테이지 공동 선택 전 새로고침 4회. 매 턴 같은 코스트 기물을 랜덤으로 주고, 3성 4개를 찍으면 5코스트 2성급 파워</li>
+      <li><b>치감 필수:</b> 탱커들이 정령의 형상을 많이 써서 치감이 없으면 이길 싸움도 짐. 치감은 애니(3성 아니면 사실상 없음)와 트위스티드 페이트, 마깎은 말자하</li>
+      <li><b>쌀먹 챔피언:</b> 세라핀, 일라오이, 바드(스킬을 경험치로 변경 가능), 미스 포츈, 트위스티드 페이트(치감 + 매 턴 최소 1골드, 많으면 3~5골드나 템)</li>
+      <li><b>쌀먹 시너지:</b> 하이퍼팝, 7이온충격기, 4매니저, 콜라보. 콜라보는 매 턴 시너지 기물이 바뀌고 콜라보 기물을 주며, 10렙이면 소나를 뽑을 수 있음. 마스터 이상이면 시작할 때 콜라보 기물 확인 습관</li>
+      <li><b>방템 GOAT 크라운가드:</b> 보호막 + 체력 재생 20%로 바뀌어 거의 모든 탱커의 최고 템. 정령의 형상과 함께 쓰면 보호막이 더 커짐</li>
+      <li><b>구인수 나르:</b> 15시즌 구인수 나르처럼 1코스트 이상의 힘을 냄. 구인수 나르 2성으로 9렙을 노리고, 안 되면 8렙 케일이나 베인으로 전환</li>
+    </ul>
+  </div>
+
+  <!-- ===================== 기타 빌드업 ===================== -->
+  <h2 class="sec" id="etc" style="--c:var(--etc)">기타 빌드업 (하논코치)</h2>
+  <div class="box">
+    <ul><li>최신 영상의 1티어 목록에는 없지만 초반 분기로 쓸 수 있는 조합</li></ul>
+  </div>
+
+  <section class="deck" id="x1" style="--c:var(--etc)">
+    <h3><span class="no">X1</span>8렙 7이온충격기</h3>
+    <a class="shot old" href="img/b3-4.webp" target="_blank" rel="noopener"><img src="img/b3-4.webp" alt="7이온충격기 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul><li>하이퍼팝 기물이 안 나올 때</li></ul>
+    <h4>빌드업</h4>
+    <ul>
+      <li>유나라에게 구인수를 주고 유나라 2성, 직스, 애니, 엘리스로 시작</li>
+      <li>리롤하지 않고 레벨업을 밀어 8렙 도달</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>티버, 쉬바나, 애니, 그웬, 레오나, 오로라, 엘리스, 징크스, 미스 포츈</li>
+      <li>시너지: Ionic Spark 7, 스타 제조기 2, 경호대 2, 프론트맨 2</li>
+      <li>배치가 중요하므로 사진 배치를 그대로 따름</li>
+    </ul>
+  </section>
+
+  <section class="deck" id="x2" style="--c:var(--etc)">
+    <h3><span class="no">X2</span>비치팝 블라디·탈리야</h3>
+    <a class="shot old" href="img/b5-1.webp" target="_blank" rel="noopener"><img src="img/b5-1.webp" alt="비치팝 해금 덱 최종 배치" loading="lazy"></a>
+    <h4>언제</h4>
+    <ul><li>타릭과 조이가 나왔을 때</li></ul>
+    <h4>빌드업</h4>
+    <ul>
+      <li>올라프, 타릭, 조이 2성, 애쉬로 비치팝 3 시작</li>
+      <li>아이템 2개를 넣어 애쉬 해금</li>
+    </ul>
+    <h4>해금 순서</h4>
+    <ul>
+      <li>블라디미르: 8렙에서 메인 탱커 혼자 서고 1열·2열을 모두 비움</li>
+      <li>탈리야: 비치팝 악기 주변에 1~5코스트 챔피언을 하나씩 둘러 배치</li>
+      <li>8렙 리롤은 해금 전에 해도 괜찮음</li>
+    </ul>
+    <h4>최종 덱</h4>
+    <ul>
+      <li>자크, 애니, 브라움, 타릭, 블라디미르, 탈리야, 유미</li>
+      <li>시너지: 전쟁기계 4, 비치팝 3, 앙코르 2, 비전 마법사 2, 일류 비트 2</li>
+    </ul>
+    <a class="top-link" href="#top">맨 위로 ↑</a>
+  </section>
+
+  <div class="note">
+    <ul>
+      <li>R·O·V 보드 사진은 발명 영상의 LoLCHESS.GG 배치도, X 보드 사진은 하논코치 영상의 DataTFT 배치도 캡처</li>
+      <li>성급·해금·시너지는 영상 화면에 표시된 값 기준. 시너지는 2 이상만 적음</li>
+      <li>로크&amp;오로라·베인·케일 보드의 「지옥의 우상」은 별 없이 놓인 칸으로, 정체를 확인하지 못함</li>
+      <li>약어: 치감 = 치유 감소, 마깎 = 마법 저항력 감소, 인피 = 무한의 대검, 공지 = 공허의 지팡이, 모렐 = 모렐로노미콘, 보건 = 보석 건틀릿, 방파 = 방패 파괴자, 피바 = 피바라기, 거결 = 거인의 결의, 구인수 = 구인수의 격노검, 정손 = 정의의 손길, 밤끝 = 밤의 끝자락, 굳심 = 굳건한 심장, 적투 = 적응형 투구</li>
+    </ul>
+  </div>
 </div>
-
 </body>
 </html>
