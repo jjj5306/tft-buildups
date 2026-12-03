@@ -35,8 +35,8 @@ h1{font-size:27px;font-weight:800;line-height:1.25;margin:10px 0 6px;letter-spac
 
 /* 상단 탭 */
 nav.tabs{position:sticky;top:0;z-index:10;margin:0 -14px;padding:10px 14px;background:rgba(11,13,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav.tabs .row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:640px;margin:0 auto}
-nav.tabs a{text-decoration:none;text-align:center;font-size:14px;font-weight:700;padding:9px 4px;border-radius:10px;background:var(--s1);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+nav.tabs .row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:640px;margin:0 auto}
+nav.tabs a{text-decoration:none;text-align:center;font-size:13px;font-weight:700;padding:9px 4px;border-radius:10px;background:var(--s1);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 nav.tabs a b{display:block;width:18px;height:3px;border-radius:2px;background:var(--c);margin:0 auto 5px}
 nav.tabs a.on{color:var(--fg);border-color:var(--c);background:var(--s2)}
 
@@ -91,6 +91,8 @@ section.deck{background:var(--s1);border:1px solid var(--line);border-radius:16p
 .dk.r{--c:var(--reroll)} .dk.f{--c:var(--fast)} .dk.v{--c:var(--value)}
 .legend{display:flex;gap:12px;font-size:12px;color:var(--dim);margin:2px 2px 10px}
 .legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:5px}
+.nt{flex-basis:100%;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:1px}
+.no-craft{font-size:13px;color:var(--muted);padding:10px 0 12px;border-top:1px solid var(--line);line-height:1.5}
 footer p{margin:6px 0;line-height:1.5}
 footer a{color:var(--muted)}
 
@@ -111,7 +113,8 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
 
 <nav class="tabs" aria-label="카테고리">
   <div class="row">
-    <a href="#pick" style="--c:var(--gold)"><b></b>덱 고르기</a>
+    <a href="#pick" style="--c:var(--gold)"><b></b>고르기</a>
+    <a href="#emblem" style="--c:var(--gold)"><b></b>상징</a>
     <a href="#reroll" style="--c:var(--reroll)"><b></b>리롤 5</a>
     <a href="#fast" style="--c:var(--fast)"><b></b>운영 8</a>
     <a href="#value" style="--c:var(--value)"><b></b>밸류 2</a>
@@ -128,14 +131,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
     <div class="pr"><div class="cond">구인수</div><div class="to"><a class="dk f" href="#o3">재즈 징크스</a><a class="dk f" href="#o5">7락 베인</a><a class="dk f" href="#o6">재즈 케일</a><a class="dk f" href="#o4">4재주꾼 베인</a></div></div>
     <div class="pr"><div class="cond">대검 多<small>AD 위주</small></div><div class="to"><a class="dk r" href="#r3">학살자 비에고</a><a class="dk r" href="#r4">드레이븐</a><a class="dk v" href="#v1">EDM 제리</a></div></div>
     <div class="pr"><div class="cond">지팡이 3개+</div><div class="to"><a class="dk r" href="#r5">말자하</a><a class="dk f" href="#o2">멜·아리</a><a class="dk f" href="#o8">로크·오로라</a></div></div>
-    <div class="pr"><div class="cond">보건 · AP템</div><div class="to"><a class="dk r" href="#r1">하이퍼팝 직스</a><a class="dk r" href="#r2">K/DA 니코</a><a class="dk f" href="#o2">멜·아리</a></div></div>
+    <div class="pr"><div class="cond">보건 · AP템</div><div class="to"><a class="dk r" href="#r1">하이퍼팝 세라핀</a><a class="dk r" href="#r2">K/DA 니코</a><a class="dk f" href="#o2">멜·아리</a></div></div>
     <div class="pr"><div class="cond">마나템 + 레나타</div><div class="to"><a class="dk f" href="#o1">클래식 진</a></div></div>
     <div class="pr"><div class="cond">템이 애매함<small>AD·AP 섞임</small></div><div class="to"><a class="dk f" href="#o7">비치팝 그레이브즈</a><a class="dk f" href="#o3">재즈 징크스</a></div></div>
   </div>
 
   <div class="pick">
     <h3>초반 빌드업 (2스테이지 기물)</h3>
-    <div class="pr"><div class="cond">2-1 직스 2성</div><div class="to"><a class="dk r" href="#r1">하이퍼팝 직스</a></div></div>
+    <div class="pr"><div class="cond">2-1 직스 2성</div><div class="to"><a class="dk r" href="#r1">하이퍼팝 세라핀</a></div></div>
     <div class="pr"><div class="cond">K/DA<small>니코 · 릴리아</small></div><div class="to"><a class="dk r" href="#r2">K/DA 니코</a><a class="dk f" href="#o2">멜·아리 (니코 홀드)</a></div></div>
     <div class="pr"><div class="cond">2클래식<small>나서스 · 레나타 · 카타리나</small></div><div class="to"><a class="dk f" href="#o1">클래식 진</a><a class="dk f" href="#o8">로크 (카타 2성)</a></div></div>
     <div class="pr"><div class="cond">이온 충격기<small>유나라 · 애니 · 직스</small></div><div class="to"><a class="dk f" href="#o3">재즈 징크스</a></div></div>
@@ -153,7 +156,39 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
     <div class="pr"><div class="cond">돈 증강<small>파이크 85골드</small></div><div class="to"><a class="dk f" href="#o5">7락 베인</a><a class="dk f" href="#o8">로크·오로라</a><a class="dk f" href="#o7">비치팝</a></div></div>
     <div class="pr"><div class="cond">클래식 증강</div><div class="to"><a class="dk f" href="#o1">클래식 진</a></div></div>
     <div class="pr"><div class="cond">수맹 증강</div><div class="to"><a class="dk f" href="#o8">로크·오로라</a></div></div>
-    <div class="pr"><div class="cond">상징<small>펜타킬 · 비치팝 · 락</small></div><div class="to"><a class="dk f" href="#o6">재즈 케일</a><a class="dk f" href="#o7">비치팝</a><a class="dk f" href="#o5">7락 베인</a></div></div>
+    <div class="pr"><div class="cond">상징<small>뒤집개 · 프라이팬</small></div><div class="to"><a class="dk" style="--c:var(--gold)" href="#emblem">상징별 갈 덱 보기 ↓</a></div></div>
+  </div>
+</section>
+
+<!-- ===================== 상징 ===================== -->
+<section class="cat" id="emblem" style="--c:var(--gold)">
+  <div class="cat-h"><h2><span>●</span> 상징</h2><small>뒤집개 · 프라이팬</small></div>
+  <div class="guide"><ul>
+    <li>9렙 덱이면 <b>어떤 상징이든 스미치 해금(시너지 9개)</b>에 도움이 됨</li>
+    <li>이미 그 시너지가 있는 기물에게는 못 끼움</li>
+  </ul></div>
+  <div class="pick">
+    <h3>뒤집개 + 재료 → 특성 상징</h3>
+    <div class="pr"><div class="cond">K/DA<small>+ 쓸큰지</small></div><div class="to"><a class="dk r" href="#r2">K/DA 니코</a><span class="nt">세라핀에게. K/DA 15 맞추기가 쉬워짐</span></div></div>
+    <div class="pr"><div class="cond">비치팝<small>+ 여신의 눈물</small></div><div class="to"><a class="dk f" href="#o7">비치팝 그레이브즈</a><span class="nt">유미에게 → 8렙 7비치팝</span></div></div>
+    <div class="pr"><div class="cond">펜타킬<small>+ B.F. 대검</small></div><div class="to"><a class="dk f" href="#o6">재즈 케일</a><span class="nt">로크에게 → 7펜타킬, 모데카이저 해금이 쉬워짐</span></div></div>
+    <div class="pr"><div class="cond">락<small>+ 연습용 장갑</small></div><div class="to"><a class="dk f" href="#o5">7락 베인</a><span class="nt">상징 하나마다 바루스 → 카밀 순으로 빼고 다른 기물</span></div></div>
+    <div class="pr"><div class="cond">클래식<small>+ 곡궁</small></div><div class="to"><a class="dk f" href="#o1">클래식 진</a><span class="nt">6클래식은 상징이 있을 때만</span></div></div>
+    <div class="pr"><div class="cond">이온 충격기<small>+ 음전자 망토</small></div><div class="to"><a class="dk f" href="#o3">재즈 징크스</a><span class="nt">이온 충격기 단계 +1</span></div></div>
+    <div class="pr"><div class="cond">일류 비트<small>+ 거인의 허리띠</small></div><div class="to"><a class="dk r" href="#r4">드레이븐</a><a class="dk f" href="#o7">비치팝 그레이브즈</a><span class="nt">일류 비트를 쓰는 덱에서 효과 분배 칸 +1</span></div></div>
+    <div class="pr"><div class="cond">HEARTSTEEL<small>+ 쇠사슬 조끼</small></div><div class="to"><span class="nt">이 페이지 덱 중엔 쓸 곳이 적음. 하트스틸 덱은 상징이 있을 때만 추천 (TFT 아카데미)</span></div></div>
+  </div>
+  <div class="pick">
+    <h3>프라이팬 + 재료 → 직업 상징</h3>
+    <div class="pr"><div class="cond">신동<small>+ 여신의 눈물</small></div><div class="to"><a class="dk r" href="#r5">말자하</a><span class="nt">TFT 아카데미 기준 덱 강도 한 단계 상승</span></div></div>
+    <div class="pr"><div class="cond">학살자<small>+ 음전자 망토</small></div><div class="to"><a class="dk r" href="#r3">학살자 비에고</a><span class="nt">학살자 단계 +1</span></div></div>
+    <div class="pr"><div class="cond">무법자<small>+ 연습용 장갑</small></div><div class="to"><a class="dk f" href="#o8">로크·오로라</a><a class="dk f" href="#o7">비치팝 그레이브즈</a><span class="nt">로크는 보건 대신 / 그브는 무법자를 켜면 스킬 치명타</span></div></div>
+    <div class="pr"><div class="cond">신속타격대<small>+ 곡궁</small></div><div class="to"><a class="dk f" href="#o6">재즈 케일</a><a class="dk v" href="#v1">EDM 제리</a><span class="nt">케일 해금 조건(신속타격대 4명) 맞추기</span></div></div>
+    <div class="pr"><div class="cond">경호대<small>+ 쇠사슬 조끼</small></div><div class="to"><a class="dk v" href="#v1">EDM 제리</a><span class="nt">빌드업 4경호대</span></div></div>
+    <div class="pr"><div class="cond">비전 마법사<small>+ 쓸큰지</small></div><div class="to"><a class="dk r" href="#r1">하이퍼팝 세라핀</a><a class="dk f" href="#o2">멜·아리</a></div></div>
+    <div class="pr"><div class="cond">스타 제조기<small>+ B.F. 대검</small></div><div class="to"><a class="dk f" href="#o3">재즈 징크스</a><a class="dk f" href="#o1">클래식 진</a><span class="nt">징크스 해금 기물 / 진의 9렙 스미치 시너지 수 맞추기</span></div></div>
+    <div class="pr"><div class="cond">프론트맨<small>+ 거인의 허리띠</small></div><div class="to"><span class="nt">탱커에게. 어느 덱이든 스미치 시너지 9개 맞추는 용도</span></div></div>
+    <div class="no-craft">조합 불가 (증강·보상으로만): 재즈 · 트루 데미지 · 안무가 · 전쟁기계 · 매니저 · 하이퍼팝</div>
   </div>
 </section>
 
@@ -167,26 +202,28 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
 
   <section class="deck" id="r1" style="--c:var(--reroll)">
     <div class="head">
-      <span class="code">R1</span><span class="name">하이퍼팝 직스<small>1코</small></span>
-      <span class="when">2-1까지 직스 2성 · 구인수·보건 스타트</span>
-      <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t A">최과장<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
+      <span class="code">R1</span><span class="name">하이퍼팝 세라핀<small>1코 · 직스</small></span>
+      <span class="when">흔히 말하는 "세라핀 리롤" · 2-1까지 직스 2성 · 구인수·보건 스타트</span>
+      <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t A">최과장<i>A</i></span><span class="t A">실력과운<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
     </div>
     <div class="body">
       <a class="shot" href="img/v2/zyx.webp" target="_blank" rel="noopener"><img src="img/v2/zyx.webp" alt="하이퍼팝 직스 리롤 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
-        <div><em>3성 목표</em>코부코 · 직스 · 세라핀 · 룰루 (트리스타나보다 룰루)</div>
-        <div><em>핵심 템</em>직스 구인수·보건·타격대 / 코부코 탱템 / 세라핀 공지·모렐</div>
-        <div><em>해금</em>코부코 = 템 1개 낀 직스 2성. 룰루·트리·티모는 하다 보면 자동</div>
+        <div><em>3성 목표</em>코부코 · 직스 · 세라핀 · 룰루 (트리스타나보다 룰루) → 3성 4개면 <b>세라핀이 슈퍼스타</b>로 진화</div>
+        <div><em>핵심 템</em>직스 구인수·보건·타격대 / 코부코 가고일 포함 탱템 / 세라핀 공지·모렐 → 후반 AP 딜템</div>
+        <div><em>해금</em>코부코 = 템 1개 낀 직스 2성 · <b>세라핀 = 2-3 공동 선택 전 새로고침 4회</b> · 룰루 = 하이퍼팝 스킬 10회 · 트리 = 5킬 · 티모 = 열광 900</div>
       </div>
       <div class="blk"><h4>덱</h4><ul>
         <li>5렙: 직스, 코부코, 룰루, 트리스타나, 세라핀 (연승이면 세라핀 대신 스웨인)</li>
         <li>8렙: 스웨인, 가렌, 티모 추가. 후반엔 딜이 충분하니 알리스타 같은 탱커</li>
       </ul></div>
       <div class="blk"><h4>운영</h4><ul>
-        <li>하이퍼팝을 많이 켤수록 스택·돈이 빨리 쌓여서 생각보다 여유로움</li>
-        <li>후반 AP템이 더 나오면 공지·모렐은 티모에게 넘기고 세라핀에게 딜템</li>
+        <li><b>직스 2성이 1스테이지나 2-1에 붙어 있을 때만</b> 시작. 늦으면 다른 덱</li>
+        <li>세라핀이 돈을 벌어 주고, 4하이퍼팝으로 스택을 최대한 불리면 거의 무한 쌀먹. 세라핀은 매 라운드 기물 1개, 3성 1번째·4번째 완성 때 하급 복제기를 줌</li>
+        <li>보통 4-1 6렙(스웨인). 직스·코부코 3성이 찍히고 장수가 많으면 <b>3-5 빠른 6렙</b>, 이자 포기하고 이긴 뒤 4스테이지 내주기 (실력과운)</li>
+        <li>후반 티모가 해금되면 배치, 2성이 되면 공지·모렐을 티모에게 넘기고 세라핀 3성에게 순수 AP템</li>
       </ul></div>
-      <p class="src">최과장 · 실력과운 · 김루윈</p>
+      <p class="src">최과장 · 실력과운(19.1 티어) · 김루윈 · OP.GG · TFT 아카데미</p>
     </div>
   </section>
 
@@ -543,7 +580,7 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
     <div class="head">
       <span class="code">V2</span><span class="name">블라디 · 렐<small>재즈 · R&amp;B</small></span>
       <span class="when">제리 밸류인데 AP템이 남음 · 비치팝 오프너</span>
-      <span class="tiers"><span class="t B">아카데미<i>B</i></span></span>
+      <span class="tiers"><span class="t S">실력과운<i>S</i></span><span class="t B">아카데미<i>B</i></span></span>
     </div>
     <div class="body">
       <a class="shot" href="img/v2/val2.webp" target="_blank" rel="noopener"><img src="img/v2/val2.webp" alt="블라디 렐 밸류덱 배치" loading="lazy" width="1000" height="593"></a>
