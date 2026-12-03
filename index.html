@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d14">
 <meta name="color-scheme" content="dark">
-<title>19시즌 덱 총정리</title>
-<meta name="description" content="TFT 19시즌(19.1) 리롤덱·4코 운영덱·5코 밸류덱을 게임 중 모바일에서 바로 볼 수 있게 덱 카드 하나에 모아 정리한 페이지입니다.">
+<title>19.1b 덱 총정리</title>
+<meta name="description" content="TFT 19.1b 기준 상황별 덱 선택과 덱별 타이밍·템·주의점을 실력과운 영상 하나로 정리한 모바일용 페이지입니다.">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -35,7 +35,7 @@ h1{font-size:27px;font-weight:800;line-height:1.25;margin:10px 0 6px;letter-spac
 
 /* 상단 탭 */
 nav.tabs{position:sticky;top:0;z-index:10;margin:0 -14px;padding:10px 14px;background:rgba(11,13,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav.tabs .row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:640px;margin:0 auto}
+nav.tabs .row{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;max-width:640px;margin:0 auto}
 nav.tabs a{text-decoration:none;text-align:center;font-size:13px;font-weight:700;padding:9px 4px;border-radius:10px;background:var(--s1);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 nav.tabs a b{display:block;width:18px;height:3px;border-radius:2px;background:var(--c);margin:0 auto 5px}
 nav.tabs a.on{color:var(--fg);border-color:var(--c);background:var(--s2)}
@@ -106,503 +106,327 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
 <div class="wrap">
 
 <header id="top">
-  <span class="eyebrow">TFT 19시즌 · 패치 19.1 · 12월 3일 기준</span>
-  <h1>19시즌 덱 총정리</h1>
-  <p class="lead">초반 템·빌드업으로 덱을 고르고, 덱 카드에서 보드 · 최종 덱 · 핵심 템 · 해금을 바로 확인하세요.</p>
+  <span class="eyebrow">TFT 19시즌 · 패치 19.1b · 실력과운 영상 기준</span>
+  <h1>19.1b 덱 총정리</h1>
+  <p class="lead">지금은 4코스트 메타입니다. 시작 템·장수·연승인지 연패인지 보고 덱을 고르세요.</p>
 </header>
 
 <nav class="tabs" aria-label="카테고리">
   <div class="row">
     <a href="#pick" style="--c:var(--gold)"><b></b>고르기</a>
-    <a href="#emblem" style="--c:var(--gold)"><b></b>상징</a>
     <a href="#reroll" style="--c:var(--reroll)"><b></b>리롤 5</a>
-    <a href="#fast" style="--c:var(--fast)"><b></b>운영 8</a>
-    <a href="#value" style="--c:var(--value)"><b></b>밸류 2</a>
+    <a href="#fast" style="--c:var(--fast)"><b></b>4코 6</a>
+    <a href="#value" style="--c:var(--value)"><b></b>9렙 2</a>
   </div>
 </nav>
 
 <!-- ===================== 덱 고르기 ===================== -->
 <section class="cat" id="pick" style="--c:var(--gold)">
-  <div class="cat-h"><h2><span>●</span> 덱 고르기</h2><small>초반 상황 → 갈 덱</small></div>
-  <div class="legend"><span style="--c:var(--reroll)">리롤</span><span style="--c:var(--fast)">4코 운영</span><span style="--c:var(--value)">5코 밸류</span></div>
+  <div class="cat-h"><h2><span>●</span> 덱 고르기</h2><small>상황 → 갈 덱</small></div>
+  <div class="legend"><span style="--c:var(--reroll)">리롤</span><span style="--c:var(--fast)">4코 8렙</span><span style="--c:var(--value)">9렙 밸류</span></div>
 
   <div class="pick">
-    <h3>초반 템</h3>
-    <div class="pr"><div class="cond">구인수</div><div class="to"><a class="dk f" href="#o3">재즈 징크스</a><a class="dk f" href="#o5">7락 베인</a><a class="dk f" href="#o6">재즈 케일</a><a class="dk f" href="#o4">4재주꾼 베인</a></div></div>
-    <div class="pr"><div class="cond">대검 多<small>AD 위주</small></div><div class="to"><a class="dk r" href="#r3">학살자 비에고</a><a class="dk r" href="#r4">드레이븐</a><a class="dk v" href="#v1">EDM 제리</a></div></div>
-    <div class="pr"><div class="cond">지팡이 3개+</div><div class="to"><a class="dk r" href="#r5">말자하</a><a class="dk f" href="#o2">멜·아리</a><a class="dk f" href="#o8">로크·오로라</a></div></div>
-    <div class="pr"><div class="cond">보건 · AP템</div><div class="to"><a class="dk r" href="#r1">하이퍼팝 세라핀</a><a class="dk r" href="#r2">K/DA 니코</a><a class="dk f" href="#o2">멜·아리</a></div></div>
-    <div class="pr"><div class="cond">마나템 + 레나타</div><div class="to"><a class="dk f" href="#o1">클래식 진</a></div></div>
-    <div class="pr"><div class="cond">템이 애매함<small>AD·AP 섞임</small></div><div class="to"><a class="dk f" href="#o7">비치팝 그레이브즈</a><a class="dk f" href="#o3">재즈 징크스</a></div></div>
+    <h3>1코 리롤</h3>
+    <div class="pr"><div class="cond">직스 2성<small>+ 지팡이 / 곡궁</small></div><div class="to"><a class="dk r" href="#r1">하이퍼팝</a></div></div>
+    <div class="pr"><div class="cond">지팡이 / 여눈<small>+ 릴리아·니코 장수</small></div><div class="to"><a class="dk r" href="#r2">KDA 리롤</a></div></div>
   </div>
 
   <div class="pick">
-    <h3>초반 빌드업 (2스테이지 기물)</h3>
-    <div class="pr"><div class="cond">2-1 직스 2성</div><div class="to"><a class="dk r" href="#r1">하이퍼팝 세라핀</a></div></div>
-    <div class="pr"><div class="cond">K/DA<small>니코 · 릴리아</small></div><div class="to"><a class="dk r" href="#r2">K/DA 니코</a><a class="dk f" href="#o2">멜·아리</a></div></div>
-    <div class="pr"><div class="cond">2클래식<small>나서스 · 레나타 · 카타리나</small></div><div class="to"><a class="dk f" href="#o1">클래식 진</a><a class="dk f" href="#o8">로크 (카타 2성)</a></div></div>
-    <div class="pr"><div class="cond">이온 충격기<small>유나라 · 애니 · 직스</small></div><div class="to"><a class="dk f" href="#o3">재즈 징크스</a></div></div>
-    <div class="pr"><div class="cond">락 · 펜타킬<small>나르 · 카밀 · 올라프 · 바루스</small></div><div class="to"><a class="dk f" href="#o5">7락 베인</a><a class="dk f" href="#o6">재즈 케일 (펜타 상징)</a></div></div>
-    <div class="pr"><div class="cond">전쟁기계<small>나르 · 올라프 · 브라움</small></div><div class="to"><a class="dk f" href="#o4">4재주꾼 베인</a><a class="dk r" href="#r4">드레이븐</a></div></div>
-    <div class="pr"><div class="cond">비치팝<small>타릭 · 조이 · 일라오이 · 레넥톤</small></div><div class="to"><a class="dk f" href="#o7">비치팝 그레이브즈</a><a class="dk v" href="#v2">블라디·렐</a></div></div>
-    <div class="pr"><div class="cond">신속타격대 · 경호대<small>잭스 · 유나라 · 케넨</small></div><div class="to"><a class="dk v" href="#v1">EDM 제리</a></div></div>
-    <div class="pr"><div class="cond">HEARTSTEEL<small>엘리스 · 세트 · 케인 · 이즈</small></div><div class="to"><a class="dk v" href="#v1">EDM 제리</a></div></div>
-    <div class="pr"><div class="cond">학살자<small>비에고 · 케인 · 카밀</small></div><div class="to"><a class="dk r" href="#r3">학살자 비에고</a></div></div>
+    <h3>3코 리롤</h3>
+    <div class="pr"><div class="cond">비에고 빨리<small>+ 장갑 / 검</small></div><div class="to"><a class="dk r" href="#r3">비에고 브라이어</a></div></div>
+    <div class="pr"><div class="cond">말자하<small>+ 지팡이</small></div><div class="to"><a class="dk r" href="#r4">말자하</a></div></div>
+    <div class="pr"><div class="cond">드븐 2성 빨리<small>+ 기물 잘 붙음</small></div><div class="to"><a class="dk r" href="#r5">드븐 비에고</a></div></div>
   </div>
 
   <div class="pick">
-    <h3>체력 · 증강</h3>
-    <div class="pr"><div class="cond">연승 + 체력 넉넉</div><div class="to"><a class="dk v" href="#v1">EDM 제리</a><a class="dk v" href="#v2">블라디·렐</a></div></div>
-    <div class="pr"><div class="cond">돈 증강<small>파이크 85골드</small></div><div class="to"><a class="dk f" href="#o5">7락 베인</a><a class="dk f" href="#o8">로크·오로라</a><a class="dk f" href="#o7">비치팝</a></div></div>
-    <div class="pr"><div class="cond">클래식 증강</div><div class="to"><a class="dk f" href="#o1">클래식 진</a></div></div>
-    <div class="pr"><div class="cond">수맹 증강</div><div class="to"><a class="dk f" href="#o8">로크·오로라</a></div></div>
-    <div class="pr"><div class="cond">상징<small>뒤집개 · 프라이팬</small></div><div class="to"><a class="dk" style="--c:var(--gold)" href="#emblem">상징별 갈 덱 보기 ↓</a></div></div>
+    <h3>4코 8렙</h3>
+    <div class="pr"><div class="cond">연패 후 반등</div><div class="to"><a class="dk f" href="#o1">클래식 진</a><a class="dk f" href="#o2">아리 알룬</a><span class="nt">둘 다 돈이 많이 필요한 덱</span></div></div>
+    <div class="pr"><div class="cond">구인수 빌드업<small>연승 · 상위권</small></div><div class="to"><a class="dk f" href="#o3">베인 그브</a><a class="dk f" href="#o4">재즈 징크스</a></div></div>
+    <div class="pr"><div class="cond">뒤집개</div><div class="to"><a class="dk f" href="#o5">7 비치 팝 그브</a></div></div>
+    <div class="pr"><div class="cond">AP템<small>+ 강한 전투 증강</small></div><div class="to"><a class="dk f" href="#o6">로크 오로라</a><span class="nt">아리 알룬 각이 아닐 때</span></div></div>
   </div>
-</section>
 
-<!-- ===================== 상징 ===================== -->
-<section class="cat" id="emblem" style="--c:var(--gold)">
-  <div class="cat-h"><h2><span>●</span> 상징</h2><small>뒤집개 · 프라이팬</small></div>
-  <div class="guide"><ul>
-    <li>9렙 덱이면 <b>어떤 상징이든 스미치 해금(시너지 9개)</b>에 도움이 됨</li>
-    <li>이미 그 시너지가 있는 기물에게는 못 끼움</li>
-  </ul></div>
   <div class="pick">
-    <h3>뒤집개 + 재료 → 특성 상징</h3>
-    <div class="pr"><div class="cond">K/DA<small>+ 쓸큰지</small></div><div class="to"><a class="dk r" href="#r2">K/DA 니코</a><span class="nt">세라핀에게. K/DA 15 맞추기가 쉬워짐</span></div></div>
-    <div class="pr"><div class="cond">비치팝<small>+ 여신의 눈물</small></div><div class="to"><a class="dk f" href="#o7">비치팝 그레이브즈</a><span class="nt">유미에게 → 8렙 7비치팝</span></div></div>
-    <div class="pr"><div class="cond">펜타킬<small>+ B.F. 대검</small></div><div class="to"><a class="dk f" href="#o6">재즈 케일</a><span class="nt">로크에게 → 7펜타킬, 모데카이저 해금이 쉬워짐</span></div></div>
-    <div class="pr"><div class="cond">락<small>+ 연습용 장갑</small></div><div class="to"><a class="dk f" href="#o5">7락 베인</a><span class="nt">상징 하나마다 바루스 → 카밀 순으로 빼고 다른 기물</span></div></div>
-    <div class="pr"><div class="cond">클래식<small>+ 곡궁</small></div><div class="to"><a class="dk f" href="#o1">클래식 진</a><span class="nt">6클래식은 상징이 있을 때만</span></div></div>
-    <div class="pr"><div class="cond">이온 충격기<small>+ 음전자 망토</small></div><div class="to"><a class="dk f" href="#o3">재즈 징크스</a><span class="nt">이온 충격기 단계 +1</span></div></div>
-    <div class="pr"><div class="cond">일류 비트<small>+ 거인의 허리띠</small></div><div class="to"><a class="dk r" href="#r4">드레이븐</a><a class="dk f" href="#o7">비치팝 그레이브즈</a><span class="nt">일류 비트를 쓰는 덱에서 효과 분배 칸 +1</span></div></div>
-    <div class="pr"><div class="cond">HEARTSTEEL<small>+ 쇠사슬 조끼</small></div><div class="to"><a class="dk v" href="#v1">EDM 제리 (빌드업)</a><span class="nt">초반 HEARTSTEEL 이즈리얼 빌드업(엘리스·세트·케인·이즈리얼)에 넣거나, 9렙 스미치 시너지 수 맞추기용. 하트스틸 메인 덱은 C~B티어라 이 페이지엔 없음</span></div></div>
+    <h3>9렙 밸류</h3>
+    <div class="pr"><div class="cond">AD / 브루저 템<small>빌드업 + 연승</small></div><div class="to"><a class="dk v" href="#v1">문도 제리</a></div></div>
+    <div class="pr"><div class="cond">돈·템 증강<small>+ 3-5 전 자야</small></div><div class="to"><a class="dk v" href="#v2">빠른 자야</a></div></div>
   </div>
+
   <div class="pick">
-    <h3>프라이팬 + 재료 → 직업 상징</h3>
-    <div class="pr"><div class="cond">신동<small>+ 여신의 눈물</small></div><div class="to"><a class="dk r" href="#r5">말자하</a><span class="nt">TFT 아카데미 기준 덱 강도 한 단계 상승</span></div></div>
-    <div class="pr"><div class="cond">학살자<small>+ 음전자 망토</small></div><div class="to"><a class="dk r" href="#r3">학살자 비에고</a><span class="nt">학살자 단계 +1</span></div></div>
-    <div class="pr"><div class="cond">무법자<small>+ 연습용 장갑</small></div><div class="to"><a class="dk f" href="#o8">로크·오로라</a><a class="dk f" href="#o7">비치팝 그레이브즈</a><span class="nt">로크는 보건 대신 / 그브는 무법자를 켜면 스킬 치명타</span></div></div>
-    <div class="pr"><div class="cond">신속타격대<small>+ 곡궁</small></div><div class="to"><a class="dk f" href="#o6">재즈 케일</a><a class="dk v" href="#v1">EDM 제리</a><span class="nt">케일 해금 조건(신속타격대 4명) 맞추기</span></div></div>
-    <div class="pr"><div class="cond">경호대<small>+ 쇠사슬 조끼</small></div><div class="to"><a class="dk v" href="#v1">EDM 제리</a><span class="nt">빌드업 4경호대</span></div></div>
-    <div class="pr"><div class="cond">비전 마법사<small>+ 쓸큰지</small></div><div class="to"><a class="dk r" href="#r1">하이퍼팝 세라핀</a><a class="dk f" href="#o2">멜·아리</a></div></div>
-    <div class="pr"><div class="cond">스타 제조기<small>+ B.F. 대검</small></div><div class="to"><a class="dk f" href="#o3">재즈 징크스</a><a class="dk f" href="#o1">클래식 진</a><span class="nt">징크스 해금 기물 / 진의 9렙 스미치 시너지 수 맞추기</span></div></div>
-    <div class="pr"><div class="cond">프론트맨<small>+ 거인의 허리띠</small></div><div class="to"><span class="nt">탱커에게. 어느 덱이든 스미치 시너지 9개 맞추는 용도</span></div></div>
-    <div class="no-craft">조합 불가 (증강·보상으로만): 재즈 · 트루 데미지 · 안무가 · 전쟁기계 · 매니저 · 하이퍼팝</div>
+    <h3>2코 리롤 · 비추천</h3>
+    <div class="pr"><div class="cond">레나타 잭스</div><div class="to"><span class="nt">진짜 무조건 해야 될 정도의 템각·장수가 아니면 하지 말 것. 역병의 보석이 뜨면 해도 되지만, 지금은 유물 티어가 낮은 메타라 역병의 보석을 노리는 플레이는 별로</span></div></div>
+    <div class="pr"><div class="cond">레넥톤 영웅 증강</div><div class="to"><span class="nt">2·3스테이지 전용 증강이라 풀연승에 가깝게 해야만 순방. 2코 탱커를 못 써서 3코 탱커를 쓰다 자크 2성을 노리는데 현실적으로 매우 어려움</span></div></div>
+    <div class="pr"><div class="cond">애쉬 리롤</div><div class="to"><span class="nt">룰루 쓰는 버전, 안 쓰는 버전 둘 다 4코 덱에 밀려서 메리트 없음</span></div></div>
   </div>
 </section>
 
 <!-- ===================== 리롤 ===================== -->
 <section class="cat" id="reroll" style="--c:var(--reroll)">
   <div class="cat-h"><h2><span>●</span> 리롤덱</h2><small>1코 2개 · 3코 3개</small></div>
-  <div class="guide"><ul>
-    <li><b>1코</b>: 4~5렙 리롤, 3성 4개 목표. <b>세라핀 필수</b>: 2스테이지 공동 선택 전까지 상점 새로고침 4번 하면 해금</li>
-    <li><b>3코</b>: 3-5나 4-1에 7렙 찍고 리롤, 5-1까지 3성</li>
-  </ul></div>
 
   <section class="deck" id="r1" style="--c:var(--reroll)">
     <div class="head">
-      <span class="code">R1</span><span class="name">하이퍼팝 세라핀<small>1코 · 직스</small></span>
-      <span class="when">흔히 말하는 "세라핀 리롤" · 2-1까지 직스 2성 · 구인수·보건 스타트</span>
-      <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t A">최과장<i>A</i></span><span class="t A">실력과운<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
+      <span class="code">R1</span><span class="name">하이퍼팝<small>1코 · 5렙 → 6렙</small></span>
+      <span class="when">직스 2성 + 지팡이 / 곡궁 · 리롤 증강 선택 후</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/zyx.webp" target="_blank" rel="noopener"><img src="img/v2/zyx.webp" alt="하이퍼팝 직스 리롤 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/hyper.webp" target="_blank" rel="noopener"><img src="img/v3/hyper.webp" alt="하이퍼팝 6렙 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>3성 목표</em>코부코 · 직스 · 세라핀 · 룰루 (트리스타나보다 룰루) → 3성 4개면 <b>세라핀이 슈퍼스타</b>로 진화</div>
-        <div><em>핵심 템</em>직스 구인수·보건·타격대 / 코부코 가고일 포함 탱템 / 세라핀 공지·모렐 → 후반 AP 딜템</div>
-        <div><em>해금</em>코부코 = 템 1개 낀 직스 2성 · <b>세라핀 = 2스테이지 공동 선택 전까지 새로고침 4회</b> · 룰루 = 하이퍼팝 스킬 10회 · 트리 = 5킬 · 티모 = 열광 900</div>
+        <div><em>5렙</em>직스, 코부코, 세라핀, 룰루, 트리스타나 (4하이퍼팝)</div>
+        <div><em>6렙</em>3-2에 스웨인 추가 → 전부 2성작</div>
       </div>
-      <div class="blk"><h4>덱</h4><ul>
-        <li>5렙: 직스, 코부코, 룰루, 트리스타나, 세라핀 (연승이면 세라핀 대신 스웨인)</li>
-        <li>8렙: 스웨인, 가렌, 티모 추가 (사진은 가렌 넣기 전 7렙). 후반엔 딜이 충분하니 알리스타 같은 탱커</li>
+      <div class="blk"><h4>주의</h4><ul>
+        <li>5렙에 3성을 다 찍는 덱이 아니라 <b>템포를 몰아야 되는 덱</b></li>
+        <li>직스 장수가 진짜 많아야 함. 48리롤로 직스나 코부코 중 하나를 3성 찍고, <b>5렙을 가도 30원이 남는 사이즈일 때만</b></li>
       </ul></div>
-      <div class="blk"><h4>운영</h4><ul>
-        <li><b>직스 2성이 1스테이지나 2-1에 붙어 있을 때만</b> 시작. 늦으면 다른 덱</li>
-        <li>세라핀이 돈을 벌어 주고, 4하이퍼팝으로 스택을 최대한 불리면 거의 무한 쌀먹. 세라핀은 매 라운드 기물 1개, 3성 1번째·4번째 완성 때 하급 복제기를 줌</li>
-        <li>보통 4-1 6렙(스웨인). 직스·코부코 3성이 찍히고 장수가 많으면 <b>3-5 빠른 6렙</b>, 이자 포기하고 이긴 뒤 4스테이지 내주기 (실력과운)</li>
-        <li>후반 티모가 해금되면 배치, 2성이 되면 공지·모렐을 티모에게 넘기고 세라핀 3성에게 순수 AP템</li>
+      <div class="blk"><h4>타이밍</h4><ul>
+        <li>5렙에 4하이퍼팝 다 올리고 세라핀 올리기</li>
+        <li><b>3-1에 48리롤 + 레벨업</b> → <b>3-2에 6렙</b>, 스웨인 넣고 전부 2성작</li>
+        <li>여기부터 연승해야 해서 돈은 10~20원까지 내려가도 괜찮음</li>
       </ul></div>
-      <p class="src">최과장 · 실력과운(19.1 티어) · 김루윈 · OP.GG · TFT 아카데미</p>
     </div>
   </section>
 
   <section class="deck" id="r2" style="--c:var(--reroll)">
     <div class="head">
-      <span class="code">R2</span><span class="name">K/DA 니코<small>1코</small></span>
-      <span class="when">니코가 빨리 겹침 · K/DA 상징 · 템 스타트</span>
-      <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t A">최과장<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
+      <span class="code">R2</span><span class="name">KDA 리롤<small>1코 · 50킵 리롤</small></span>
+      <span class="when">지팡이 / 여눈 스타트 + 릴리아·니코 장수 · 리롤 증강 선택 후</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/neeko.webp" target="_blank" rel="noopener"><img src="img/v2/neeko.webp" alt="니코 리롤 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/kda.webp" target="_blank" rel="noopener"><img src="img/v3/kda.webp" alt="KDA 리롤 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>3성 목표</em>니코 · 릴리아 (5렙) → 그라가스 · 세라핀 (6렙)</div>
-        <div><em>핵심 템</em>니코 보건(필수)·쇼진·타격대 / 그라가스 크가·가고일·정령 / 세라핀 공지·모렐</div>
-        <div><em>해금</em>이블린 = K/DA 3명. 아칼리는 별 개수 기준이라 1성이어도 됨</div>
+        <div><em>덱</em>니코, 릴리아, 세라핀, 그라가스, 이블린, 레오나, 에코, 카이사 (6 K/DA)</div>
+        <div><em>해금</em>세라핀 = 2스테이지 초밥 전에 리롤 4번</div>
       </div>
-      <div class="blk"><h4>덱</h4><ul>
-        <li>5렙: 니코, 릴리아, 그라가스, 세라핀, 이블린. 초반엔 에코도</li>
-        <li>8렙: 에코, 카이사, 레오나 → <b>K/DA 15</b>. 아칼리 해금되면 투입 / 9렙: 문도</li>
-      </ul></div>
       <div class="blk"><h4>운영</h4><ul>
-        <li>니코는 처치할 때마다 주문력이 영구 상승 → AP템 빨리 만들고 연승</li>
-        <li>K/DA 상징은 세라핀에게</li>
+        <li>하이퍼팝과 다르게 <b>50킵 리롤</b></li>
+        <li>니코 템은 나중에 <b>이블린 3성이 뜨면 넘기기</b></li>
       </ul></div>
-      <p class="src">최과장 · 실력과운 · 김루윈</p>
     </div>
   </section>
 
   <section class="deck" id="r3" style="--c:var(--reroll)">
     <div class="head">
-      <span class="code">R3</span><span class="name">학살자 비에고<small>3코</small></span>
-      <span class="when">대검 많음 · 비에고·아무무가 잡힘</span>
-      <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t B">아카데미<i>B</i></span></span>
+      <span class="code">R3</span><span class="name">비에고 브라이어<small>3코 · 6학살자</small></span>
+      <span class="when">비에고가 빨리 뜸 + 장갑 / 검 스타트</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/viego.webp" target="_blank" rel="noopener"><img src="img/v2/viego.webp" alt="비에고 리롤 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/viego.webp" target="_blank" rel="noopener"><img src="img/v3/viego.webp" alt="비에고 브라이어 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>3성 목표</em>비에고 (브라이어·아무무 2성은 4-1까지)</div>
-        <div><em>핵심 템</em>비에고 인피·밤끝·정손/피바 / 브라이어 스테락·피바·거결 / 아무무 탱템</div>
-        <div><em>해금</em>야스오 해금되면 카타리나 자리에</div>
+        <div><em>덱</em>비에고, 브라이어, 아무무 (3성) + 요네, 케인, 카밀, 야스오, 가렌</div>
+        <div><em>템 순서</em>비에고 템 먼저 → 탱템 → 브라이어 템</div>
       </div>
-      <div class="blk"><h4>덱</h4><ul>
-        <li>7렙: 비에고, 브라이어, 아무무, 카밀, 카타리나, 케인, 요네 → 6학살자</li>
-        <li>비에고 3성 후 8렙: 가렌 (요네 2성이면 아펠리오스로 HEARTSTEEL 3도)</li>
+      <div class="blk"><h4>템</h4><ul>
+        <li>브라이어는 <b>도장(상징)을 그냥 만들어도 좋음</b></li>
       </ul></div>
-      <div class="blk"><h4>운영 · 배치</h4><ul>
-        <li>대검 먹는 덱이라 대검 증강·공동 선택 우선. 비에고·브라이어 중 하나 먼저 완성</li>
-        <li>아무무는 <b>주변에 아군이 없어야</b> 방마저 증가 → 혼자 두기</li>
-        <li>지팡이는 처리가 어려움. 이온 충격기·태불망은 가렌에게</li>
-      </ul></div>
-      <p class="src">실력과운 · 김루윈 · TFT 아카데미</p>
     </div>
   </section>
 
   <section class="deck" id="r4" style="--c:var(--reroll)">
     <div class="head">
-      <span class="code">R4</span><span class="name">드레이븐<small>3코 · 일류 비트</small></span>
-      <span class="when">템 스타트 · 드레이븐이 잡힘</span>
-      <span class="tiers"><span class="t A">OP.GG<i>A</i></span><span class="t B">아카데미<i>B</i></span></span>
+      <span class="code">R4</span><span class="name">말자하 리롤<small>3코 · 5신동</small></span>
+      <span class="when">말자하 스타트 + 지팡이</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/draven.webp" target="_blank" rel="noopener"><img src="img/v2/draven.webp" alt="드레이븐 리롤 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/malz.webp" target="_blank" rel="noopener"><img src="img/v3/malz.webp" alt="말자하 리롤 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>3성 목표</em>드레이븐 · 브라움 + 비에고 또는 카이사</div>
-        <div><em>핵심 템</em>드레이븐 인피·블루·라위 / 브라움 탱템 / 서브 딜러(카이사 또는 비에고) AD템</div>
-        <div><em>8렙</em>트위스티드 페이트 (재주꾼, 치감 보유)</div>
+        <div><em>덱</em>말자하, 아무무, 브라움 (3성) + 에코, 문도, 니코, 럭스, 알룬</div>
+        <div><em>탱커</em>아무무 1순위, 에코 2순위</div>
       </div>
-      <div class="blk"><h4>덱 (두 버전)</h4><ul>
-        <li><b>비에고 버전</b> 7렙: 드레이븐, 비에고, 브라움, 나르, 카이사, 요네, 요릭. 비에고 템은 인피·스테락·밤끝</li>
-        <li><b>카이사 버전 (위 사진)</b>: 드레이븐, 카이사, 브라움 3성 + 트위스티드 페이트, 그라가스, 릴리아, 레오나, 사미라(해금)</li>
+      <div class="blk"><h4>템</h4><ul>
+        <li>말자하는 <b>자체 마깎</b>이 있어서 마깎을 따로 만들 필요 없음</li>
+        <li>브라움이 먼저 3성이 뜨면 3성 브라움에게 템</li>
+        <li>에코 3성은 굳이 필수 아님</li>
       </ul></div>
-      <div class="blk"><h4>운영</h4><ul>
-        <li>일류 비트: 연승이면 <b>처치 시 골드</b>로 쌀먹, 후반엔 체력·공격력 반반 (한쪽 몰빵은 효율이 떨어짐)</li>
-      </ul></div>
-      <p class="src">실력과운 · 김루윈 · TFT 아카데미</p>
     </div>
   </section>
 
   <section class="deck" id="r5" style="--c:var(--reroll)">
     <div class="head">
-      <span class="code">R5</span><span class="name">말자하<small>3코 · 신동</small></span>
-      <span class="when">지팡이 3개 이상 · 말자하·에코가 잡힘</span>
-      <span class="tiers"><span class="t A">OP.GG<i>A</i></span><span class="t B">아카데미<i>B</i></span></span>
+      <span class="code">R5</span><span class="name">드븐 비에고<small>3코</small></span>
+      <span class="when">드븐 2성이 빨리 붙고 기물이 잘 붙었을 때만</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/malz.webp" target="_blank" rel="noopener"><img src="img/v2/malz.webp" alt="말자하 리롤 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/draven.webp" target="_blank" rel="noopener"><img src="img/v3/draven.webp" alt="드븐 비에고 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>3성 목표</em><b>말자하 · 에코 필수</b>, 아무무까지 되면 메인 탱</div>
-        <div><em>핵심 템</em>말자하 보건·총검·라바돈/타격대 / 에코·아무무 크가·가고일 / 알룬 모렐</div>
-        <div><em>해금</em>알룬 = 7렙 신동 4명 · 내셔 남작 = 9렙 앙상블 5명</div>
+        <div><em>덱</em>드레이븐, 비에고, 브라움 (3성) + 가렌, 요릭, 나르, 요네, 트위스티드 페이트</div>
       </div>
-      <div class="blk"><h4>덱</h4><ul>
-        <li>7렙: 말자하, 에코, 브라움, 아무무, 럭스, 니코 + 알룬 → 8렙 문도 (사진) → 9렙 내셔 남작</li>
+      <div class="blk"><h4>주의</h4><ul>
+        <li><b>스노우볼형 조합</b>이라 초반에 잘 붙었을 때만</li>
+        <li>카이사 버전은 쓰지 않음</li>
       </ul></div>
-      <div class="blk"><h4>운영</h4><ul>
-        <li>조건이 아이템뿐이라 쉬움. 지팡이 증강·공동 선택 우선</li>
-        <li>말자하 자체 마깎이 있어 공지 불필요. 아무무가 겹치면 에코 3성을 탱으로</li>
-      </ul></div>
-      <p class="src">실력과운 · 김루윈 · TFT 아카데미</p>
     </div>
   </section>
 </section>
 
-<!-- ===================== 운영 ===================== -->
+<!-- ===================== 4코 ===================== -->
 <section class="cat" id="fast" style="--c:var(--fast)">
-  <div class="cat-h"><h2><span>●</span> 4코 운영덱</h2><small>8렙 리롤 → 9렙 스미치</small></div>
+  <div class="cat-h"><h2><span>●</span> 4코 덱</h2><small>지금 메타에서 제일 중요</small></div>
   <div class="guide"><ul>
-    <li><b>3-2 6렙 → 4-1/4-2 8렙 → 해금 → 다음 턴 리롤 → 5-1/5-2 9렙</b></li>
-    <li>돈·경험치 증강 하나는 거의 필수 (9렙 덱은 두 개까지)</li>
-    <li>9렙 자리는 대부분 <b>스미치</b>: 고유 특성이 아닌 시너지 9개 + 9렙</li>
+    <li>대부분 <b>9렙</b>에 가서 5코나 스미치를 추가해 고점을 높임</li>
+    <li>증강은 전투 증강보다 <b>돈 증강 · 아이템 증강</b></li>
+    <li>밸류덱인데 <b>8렙 리롤을 매우 깊게</b> 치고 간다고 생각하기</li>
   </ul></div>
 
   <section class="deck" id="o1" style="--c:var(--fast)">
     <div class="head">
-      <span class="code">O1</span><span class="name">클래식 진<small>쓰레쉬</small></span>
-      <span class="when">2스테이지 2클래식 · 레나타·나서스 · 클래식 증강</span>
-      <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t A">최과장<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
+      <span class="code">O1</span><span class="name">클래식 진<small>8렙 · 4클래식</small></span>
+      <span class="when">클래식을 빨리 올림 · 돈 증강 / 연패</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/jin.webp" target="_blank" rel="noopener"><img src="img/v2/jin.webp" alt="클래식 진 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/jin.webp" target="_blank" rel="noopener"><img src="img/v3/jin.webp" alt="클래식 진 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>8렙</em>진, 쓰레쉬, 블라디미르, 갈리오, 크산테, 나서스, 루시안, 멜 → 9렙 미스 포츈 + 스미치</div>
-        <div><em>핵심 템</em>진 인피·라위·주검 / 쓰레쉬 크가·가고일 + 워모그 / 블라디 블루·치감·마깎</div>
-        <div><em>해금</em>쓰레쉬 = 클래식 매료 275초 · 블라디 = 8렙에 1·2열엔 쓰레쉬만, 나머지 3·4열</div>
+        <div><em>8렙</em>진, 쓰레쉬, 블라디미르, 나서스, 크산테, 갈리오, 멜, 루시안</div>
+        <div><em>해금</em>레나타·나서스로 클래식을 켜면 쓰레쉬 해금이 가장 빠름</div>
       </div>
-      <div class="blk"><h4>빌드업 · 2클래식</h4><ul>
-        <li>나서스·레나타·카타리나. <b>레나타 + 마나템</b>이 매료 스택을 가장 잘 쌓음 (크립 라운드도 쌓임)</li>
-        <li>연승이면 2-1 4렙 → 초밥 후 5렙, 3-1 5연승이면 6렙. 3스테이지 초밥에 연패 중이면 진</li>
+      <div class="blk"><h4>언제</h4><ul>
+        <li>연패했을 때만 가는 게 아니라 평소에도 갈 만함. 더 큰 조건은 <b>클래식을 빨리 올리는 것</b></li>
+        <li>돈 증강을 먹었거나 연패했을 때 각. 돈이 많이 필요한 덱</li>
       </ul></div>
-      <div class="blk"><h4>운영 · 배치</h4><ul>
-        <li>8렙 블라디 해금 → <b>쓰레쉬·진 2성</b>. 8렙 무한 리롤보다 9렙</li>
-        <li>쓰레쉬 원탱 말고 쫄 탱커와 같이 맞기. 진은 관통이라 적이 뭉친 쪽으로</li>
-        <li>6클래식은 상징이 있을 때만</li>
+      <div class="blk"><h4>템</h4><ul>
+        <li>진에게 <b>검 + 크리템</b> 최대한. 구인수는 별로</li>
+        <li>블라디에게 블루·적투 같은 <b>마나템</b> → 샹들리에를 빠르게 떨구는 게 중요</li>
       </ul></div>
-      <p class="src">정동글 · 김루윈 · 최과장 · TFT 아카데미</p>
     </div>
   </section>
 
   <section class="deck" id="o2" style="--c:var(--fast)">
     <div class="head">
-      <span class="code">O2</span><span class="name">멜 · 아리<small>안무가 · K/DA</small></span>
-      <span class="when">AP템이 많음 · K/DA 빌드업</span>
-      <span class="tiers"><span class="t S">최과장<i>S</i></span><span class="t S">아카데미<i>S</i></span></span>
+      <span class="code">O2</span><span class="name">아리 알룬<small>8렙 · 선턴 리롤</small></span>
+      <span class="when">연패 후 반등 · 돈이 많을 때</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/ari.webp" target="_blank" rel="noopener"><img src="img/v2/ari.webp" alt="멜 아리 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/ahri.webp" target="_blank" rel="noopener"><img src="img/v3/ahri.webp" alt="아리 알룬 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>8렙</em>아리, 멜, 레오나, 가렌, 스웨인, 크산테, 갈리오, 바드(재즈 2)</div>
-        <div><em>핵심 템</em>아리 AP 딜템 / 멜 치감·마깎 / 레오나 탱템 (2성 안 붙으면 가렌)</div>
-        <div><em>9렙</em>문도로 시너지 9개 → 스미치 해금 → 바드·문도 빼고 스미치·비에고</div>
+        <div><em>8렙</em>아리, 알룬, 말자하, 가렌, 레오나, 크산테, 비에고, 요네</div>
+        <div><em>해금</em>알룬은 리롤 전에 <b>7렙에 미리</b> 해금</div>
       </div>
-      <div class="blk"><h4>빌드업</h4><ul>
-        <li>초반엔 2성 붙은 AP 기물 아무거나 쓰고 템은 아리·멜에게. 1·2코는 최종 덱에 없어서 마음대로 바꿔도 됨</li>
-        <li>알룬 넣는 버전(TFT 아카데미): 니코가 <b>신동</b>이라 초반 니코를 팔지 말고 들고 있다가, 7렙에 신동 4명을 맞춰 알룬을 해금한 뒤 8렙 리롤. 위 보드 사진(최과장 버전)에는 알룬이 없음</li>
+      <div class="blk"><h4>타이밍</h4><ul>
+        <li>돈이 많을 때 <b>선턴 리롤</b></li>
       </ul></div>
-      <p class="src">최과장 · TFT 아카데미</p>
+      <div class="blk"><h4>템</h4><ul>
+        <li>아리: <b>쇼진 + AP템 2개</b> / 알룬: 치감</li>
+        <li>말자하가 자체 마깎이 있어서 마깎은 따로 만들 필요 없음</li>
+      </ul></div>
     </div>
   </section>
 
   <section class="deck" id="o3" style="--c:var(--fast)">
     <div class="head">
-      <span class="code">O3</span><span class="name">재즈 징크스<small>이온 충격기</small></span>
-      <span class="when">구인수·AD템 · 유나라·애니·직스 이온 충격기</span>
-      <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t A">최과장<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
+      <span class="code">O3</span><span class="name">베인 그브<small>8렙 · 4전쟁기계</small></span>
+      <span class="when">구인수 빌드업 · 연승 중이거나 상위권</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/jinx.webp" target="_blank" rel="noopener"><img src="img/v2/jinx.webp" alt="재즈 징크스 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/vayne.webp" target="_blank" rel="noopener"><img src="img/v3/vayne.webp" alt="베인 그브 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>8렙</em>징크스, 멜, 쉬바나, 유미, 갈리오, 브라움, 루시안, 애니 → 9렙 스미치 자동 해금</div>
-        <div><em>핵심 템</em>징크스 인피·구인수·라위 / 쉬바나 탱템 / 유미 블루 / 멜 공지·모렐</div>
-        <div><em>해금</em>징크스 = 7렙 + 이온 충격기·스타 제조기 기물에게 <b>템 3개</b></div>
+        <div><em>8렙</em>베인, 그레이브즈, 파이크, 자크, 요릭, 올라프, 타릭, 나르 (+지옥의 우상)</div>
       </div>
-      <div class="blk"><h4>빌드업 · 이온 충격기</h4><ul>
-        <li>유나라에게 구인수, 애니·직스 등 이온 충격기 + 신속타격대 하나</li>
-        <li>애니 2성이 빨리 나오면 이자를 털어서라도 빠른 7렙 → 7이온 충격기 쌀먹</li>
+      <div class="blk"><h4>주의</h4><ul>
+        <li>고점이 높은 덱이 아니라 <b>3·4스테이지를 강하게</b> 가져가는 게 핵심</li>
+        <li>베인·그브가 소화 가능한 템이면 <b>바로바로 만들기</b></li>
       </ul></div>
-      <div class="blk"><h4>운영</h4><ul>
-        <li>시너지가 많아 레시피만 따라가면 되는 쉬운 덱. 유미·멜 중 먼저 2성 된 쪽에 AP템</li>
-        <li>스미치 스테락·피바 / 일류 비트는 주문력·체력 반반</li>
-      </ul></div>
-      <p class="src">최과장 · 실력과운 · 김루윈 · TFT 아카데미</p>
     </div>
   </section>
 
   <section class="deck" id="o4" style="--c:var(--fast)">
     <div class="head">
-      <span class="code">O4</span><span class="name">4재주꾼 베인<small>전쟁기계</small></span>
-      <span class="when">재주꾼·전쟁기계가 잘 나옴 · 초반 나르 + AD템</span>
-      <span class="tiers"><span class="t A">OP.GG<i>A</i></span><span class="t A">최과장<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
+      <span class="code">O4</span><span class="name">재즈 징크스<small>8렙 · 이온 충격기</small></span>
+      <span class="when">구인수 빌드업 · 연승 중이거나 상위권</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/vayne.webp" target="_blank" rel="noopener"><img src="img/v2/vayne.webp" alt="재주꾼 베인 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/jinx.webp" target="_blank" rel="noopener"><img src="img/v3/jinx.webp" alt="재즈 징크스 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>8렙</em>4전쟁기계 + 4재주꾼 (베인, 트페, 드레이븐, 자크, 요릭, 나르, 올라프, 브라움) → 9렙 파이크</div>
-        <div><em>핵심 템</em>베인 구인수·인피·크라켄·라위 / 자크 탱템 / 트페 구인수·공지·라바돈</div>
-        <div><em>해금</em>자크 = 7렙 + 전쟁기계 5명 · 파이크 = 7렙 이상 85골드로 전투 종료</div>
+        <div><em>8렙</em>징크스, 유미, 멜, 쉬바나, 애니, 브라움, 갈리오, 루시안, 스미치</div>
       </div>
-      <div class="blk"><h4>빌드업</h4><ul>
-        <li>초반엔 나르(전쟁기계)에게 AD템, 나머지 탱템도 바로 조합해서 연승. 트페 전까지는 재주꾼 아무나</li>
-        <li>앞서면 7렙을 일찍 눌러 베인 해금</li>
+      <div class="blk"><h4>템</h4><ul>
+        <li>징크스 템만 보지 말고 <b>멜·유미 템도 같이 설계</b></li>
+        <li>아이템 증강 효율이 좋음</li>
       </ul></div>
-      <div class="blk"><h4>운영</h4><ul>
-        <li>고점이 높은 덱은 아니라 3·4스테이지를 세게 버텨 순방 확보</li>
-        <li>트페는 자체 치감이 있어 치감템 불필요. 남는 AD템은 파이크·드레이븐</li>
-      </ul></div>
-      <p class="src">최과장 · TFT 아카데미</p>
     </div>
   </section>
 
   <section class="deck" id="o5" style="--c:var(--fast)">
     <div class="head">
-      <span class="code">O5</span><span class="name">7락 베인<small>로크 · 파이크</small></span>
-      <span class="when">구인수 스타트 + 락 기물 · 락 상징 · 돈 증강</span>
-      <span class="tiers"><span class="t B">아카데미<i>B</i></span><span class="t A">김루윈<i>순방 61%</i></span></span>
+      <span class="code">O5</span><span class="name">7 비치 팝 그브<small>8렙</small></span>
+      <span class="when">뒤집개가 있을 때</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/rock7.webp" target="_blank" rel="noopener"><img src="img/v2/rock7.webp" alt="7락 베인 8렙 배치" loading="lazy" width="1000" height="483"></a>
+      <a class="shot" href="img/v3/beach.webp" target="_blank" rel="noopener"><img src="img/v3/beach.webp" alt="7 비치 팝 그브 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>8렙</em>베인, 로크, 파이크, 요릭, 스웨인, 카밀, 올라프, 바루스 → 9렙 트페·나르·누누</div>
-        <div><em>핵심 템</em>베인 구인수·인피·라위 / 파이크 밤끝 / 로크 상징 / 요릭 가고일 포함 탱템</div>
-        <div><em>해금</em>베인 = 7렙 락 2성 여러 개 · <b>파이크 = 7렙 이상 85골드로 전투 종료</b></div>
+        <div><em>8렙</em>그레이브즈, 탈리야, 유미, 자크, 파이크, 타릭, 레넥톤, 일라오이, 조이</div>
+        <div><em>딜러</em>그브 · 탈리야</div>
       </div>
-      <div class="blk"><h4>빌드업 · 락</h4><ul>
-        <li>나르·바루스(평타 딜러)에게 구인수, 락·펜타킬 기물을 섞어 감</li>
-        <li>초반엔 락 소환수(지옥의 우상)를 탱처럼, 후반엔 근접 딜러로</li>
-      </ul></div>
       <div class="blk"><h4>운영</h4><ul>
-        <li>베인 해금보다 <b>파이크용 돈</b>이 먼저. 돈 증강이 없으면 4-2까지 밀릴 수 있고 한 번 놓치면 어려움</li>
-        <li>메인 탱이 부족하면 알리스타(7렙, 원딜·마법사에게 쇠사슬 조끼)</li>
-        <li>락 상징이 있으면 바루스 → 카밀 순으로 빼기. 후반엔 3락·5락으로 내리고 5코</li>
+        <li>비치 팝 상징은 <b>유미</b>에게</li>
+        <li><b>7렙에 파이크 해금</b> → 그 파이크로 탈리야를 여는 게 가장 편함</li>
       </ul></div>
-      <p class="src">실력과운 · 김루윈 · TFT 아카데미 · 보드: 실력과운 12/2</p>
     </div>
   </section>
 
   <section class="deck" id="o6" style="--c:var(--fast)">
     <div class="head">
-      <span class="code">O6</span><span class="name">재즈 케일<small>펜타킬</small></span>
-      <span class="when">구인수 스타트 · 펜타킬 상징</span>
-      <span class="tiers"><span class="t A">OP.GG<i>A</i></span><span class="t A">최과장<i>A 상징</i></span><span class="t B">아카데미<i>B</i></span></span>
+      <span class="code">O6</span><span class="name">로크 오로라<small>8렙 · 후턴 리롤</small></span>
+      <span class="when">AP템 + 강한 전투 증강 · 아리 알룬 각이 아닐 때</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/kayle.webp" target="_blank" rel="noopener"><img src="img/v2/kayle.webp" alt="재즈 케일 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/rok.webp" target="_blank" rel="noopener"><img src="img/v3/rok.webp" alt="로크 오로라 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>8렙</em>케일, 요릭, 멜, 스웨인, 갈리오, 바드, 카밀, 올라프 → 9렙 스미치 / 가렌·라칸</div>
-        <div><em>핵심 템</em>케일 구인수·보건·타격대 (마깎 없으면 공지) / 요릭 가고일 포함 / 멜 공지·모렐</div>
-        <div><em>해금</em>케일 = 7렙 + 펜타킬 또는 신속타격대 4명 · 모데카이저 = 펜타킬 2성 쌓으면 자동</div>
+        <div><em>8렙</em>오로라, 로크, 알리스타, 파이크, 갈리오, 스웨인, 멜, 바드 (+지옥의 우상)</div>
+        <div><em>해금</em>8렙 가기 전에 돈을 모아 <b>파이크 해금 먼저</b></div>
       </div>
-      <div class="blk"><h4>빌드업 · 펜타킬</h4><ul>
-        <li>나르·카서스가 케일 템을 들고 있다가 넘김. 구인수 2개도 나쁘지 않음 (모데카이저가 하나 씀)</li>
+      <div class="blk"><h4>언제</h4><ul>
+        <li>다른 4코 덱과 달리 <b>강한 전투 증강이 있을 때</b> 가는 덱</li>
       </ul></div>
-      <div class="blk"><h4>7펜타 버전</h4><ul>
-        <li>펜타킬 상징이 있을 때: 7펜타 + 스웨인·로크</li>
-        <li>모데카이저 밤끝·구인수·피바 / 로크 상징·보건·밤끝·정손. 케일은 2성이면 충분</li>
+      <div class="blk"><h4>타이밍</h4><ul>
+        <li>지금 빈집이라 <b>후턴 리롤</b>: 4-2 8렙이 아니라, 전투·아이템 증강 선택 후 <b>4-5에 8렙</b></li>
       </ul></div>
-      <p class="src">최과장 · 실력과운 · TFT 아카데미</p>
-    </div>
-  </section>
-
-  <section class="deck" id="o7" style="--c:var(--fast)">
-    <div class="head">
-      <span class="code">O7</span><span class="name">비치팝 그레이브즈<small>탈리야</small></span>
-      <span class="when">템이 애매하거나 많음 · 비치팝 상징</span>
-      <span class="tiers"><span class="t A">OP.GG<i>A</i></span><span class="t A">최과장<i>A 상징</i></span><span class="t A">아카데미<i>A</i></span></span>
-    </div>
-    <div class="body">
-      <a class="shot" href="img/v2/beach.webp" target="_blank" rel="noopener"><img src="img/v2/beach.webp" alt="비치팝 그레이브즈 8렙 배치" loading="lazy" width="1000" height="483"></a>
-      <div class="key">
-        <div><em>8렙</em>그레이브즈, 자크, 유미, 타릭, 파이크, 조이, 일라오이, 레넥톤 → 9렙 탈리야</div>
-        <div><em>핵심 템</em>그브 정손·스테락·피바·거결 / 탈리야 쇼진·보건 / 유미 공지·모렐 / 자크 탱템</div>
-        <div><em>해금</em>자크 = 7렙 비치팝 5명 · 파이크 = 85골드 · 탈리야 = 1~5코 하나씩 비치팝 칸에</div>
-      </div>
-      <div class="blk"><h4>빌드업 · 비치팝</h4><ul>
-        <li>타릭·조이·일라오이·레넥톤. 조이 AP, 타릭 탱, 남는 AD는 아무에게나 → AD·AP 다 받아 줌</li>
-        <li>앞서면 7렙을 일찍 눌러 자크 해금</li>
-      </ul></div>
-      <div class="blk"><h4>운영</h4><ul>
-        <li>7렙에 럭키 5코가 나오면 팔지 말고 바로 탈리야 해금 (PvE 라운드도 OK)</li>
-        <li>레벨 올리기 전에 4코 템 기물부터 2성. 유미 템이 없으면 루시안·갈리오 재즈 패키지</li>
-        <li>비치팝 상징은 유미 → 8렙 7비치팝. 일류 비트는 체력·주문력 반반</li>
-      </ul></div>
-      <p class="src">최과장 · 실력과운 · 김루윈 · TFT 아카데미 · 보드: 실력과운 12/2</p>
-    </div>
-  </section>
-
-  <section class="deck" id="o8" style="--c:var(--fast)">
-    <div class="head">
-      <span class="code">O8</span><span class="name">로크 · 오로라<small>알리스타</small></span>
-      <span class="when">AP템 각 · 중반에 로크·오로라 · 돈 증강</span>
-      <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t B">최과장<i>B</i></span><span class="t B">아카데미<i>B</i></span></span>
-    </div>
-    <div class="body">
-      <a class="shot" href="img/v2/rok.webp" target="_blank" rel="noopener"><img src="img/v2/rok.webp" alt="로크 오로라 배치" loading="lazy" width="1000" height="593"></a>
-      <div class="key">
-        <div><em>8렙</em>로크, 오로라, 알리스타, 파이크, 갈리오, 스웨인, 바드, 멜 → 9렙 렐 (없으면 그브)</div>
-        <div><em>핵심 템</em>오로라 공지·모렐·쇼진 / 알리스타 <b>수맹</b> / 로크 도장·브루저템 / 멜 마깎·치감</div>
-        <div><em>해금</em>알리스타 = 7렙 원딜·마법사에게 쇠사슬 조끼 · 파이크 = 85골드 모은 뒤 8렙</div>
-      </div>
-      <div class="blk"><h4>빌드업</h4><ul>
-        <li>카타리나 2성이 붙으면 보건·정손 주고 브루저 빌드업 (클래식이라 진과 양각 가능)</li>
-        <li>2성이 안 붙으면 연패하며 돈 모으기. 1·2코는 최종 덱에 없어서 초반 기물은 아무거나 써도 됨</li>
-      </ul></div>
-      <div class="blk"><h4>배치 · 템 순서</h4><ul>
-        <li>로크는 <b>왼쪽이나 오른쪽 세 번째 칸</b>. 4칸 안 가장 먼 적을 노려 구석 딜러 암살 + 파이크 처형</li>
-        <li>상대 딜러가 반대편이면 템 낀 기물만 좌우 반전</li>
-        <li>템: 오로라 → 탱커 → 멜 → 남는 건 로크. 수맹 증강이면 이 덱 각</li>
-      </ul></div>
-      <p class="src">정동글 · 실력과운 · 최과장 · TFT 아카데미</p>
     </div>
   </section>
 </section>
 
-<!-- ===================== 밸류 ===================== -->
+<!-- ===================== 9렙 밸류 ===================== -->
 <section class="cat" id="value" style="--c:var(--value)">
-  <div class="cat-h"><h2><span>●</span> 5코 밸류덱</h2><small>체력 넉넉할 때만</small></div>
-  <div class="guide"><ul>
-    <li>공통 앞줄: <b>잭스 · 갈리오 · 레오나 · 바드 + 문도</b></li>
-    <li>4스테이지를 체력으로 버티고 <b>5-1/5-2 9렙</b>, 70골드 이상으로 리롤</li>
-    <li><b>연패하면서 억지로 가지 말 것</b>. 한 번 지면 탈락하는 체력이면 다른 덱</li>
-  </ul></div>
+  <div class="cat-h"><h2><span>●</span> 9렙 밸류</h2></div>
 
   <section class="deck" id="v1" style="--c:var(--value)">
     <div class="head">
-      <span class="code">V1</span><span class="name">EDM 제리<small>재즈 · 매니저</small></span>
-      <span class="when">초반 연승 · 체력 넉넉 · AD템 · 돈 증강</span>
-      <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t S">최과장<i>S</i></span><span class="t A">아카데미<i>A</i></span></span>
+      <span class="code">V1</span><span class="name">9렙 문도 제리<small>9렙</small></span>
+      <span class="when">AD / 브루저 템 빌드업 + 연승</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/val1.webp" target="_blank" rel="noopener"><img src="img/v2/val1.webp" alt="제리 밸류덱 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/zeri.webp" target="_blank" rel="noopener"><img src="img/v3/zeri.webp" alt="9렙 문도 제리 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>9렙</em>제리, 바이, 문도, 레오나, 바드, 그라가스, 갈리오, 잭스, 누누 (→ 그라가스 자리 스미치)</div>
-        <div><em>핵심 템</em>제리 쇼진·인피 + 타격대/라위 / 문도 탱템 몰빵 / 누누 모렐·이온·적응형 / 바이 스테락·피바</div>
-        <div><em>스미치</em>시너지 9개 필요 → 문도 대신 알룬, 누누 대신 세트, 또는 직스·스웨인 잠깐</div>
+        <div><em>9렙</em>제리, 문도, 바이, 레오나, 스미치, 갈리오, 잭스, 누누, 바드</div>
       </div>
-      <div class="blk"><h4>빌드업 (2성 붙는 쪽)</h4><ul>
-        <li><b>신속타격대·경호대</b>: 잭스·릴리아 / 유나라·바루스 → 5렙 니코 → 6렙 케넨 4경호대</li>
-        <li><b>HEARTSTEEL 이즈리얼</b>: 엘리스·세트·케인·이즈리얼 → 케인 대신 크산테</li>
-        <li>올라프·그라가스 + 나르에게 템 2개. 초반 템은 대검 위주로 바로 조합</li>
+      <div class="blk"><h4>언제</h4><ul>
+        <li>인피·쇼진 같은 AD템이나 피바·스테락 같은 브루저 템으로 빌드업해서 <b>연승했을 때</b></li>
+        <li><b>연승이 끊기면 가기 어려운 덱</b></li>
       </ul></div>
-      <div class="blk"><h4>운영</h4><ul>
-        <li>7렙 잭스·나서스·바루스·니코·일라오이·갈리오·루시안 → 8렙 바드·그라가스 (큰 리롤 없이)</li>
-        <li>2스테이지 연승이면 돈 증강 + 5코 주는 증강 적극적으로</li>
-        <li>문도 2성 전까지는 레오나·갈리오 2성이 탱. 제리가 안 나오면 미스 포츈 2성 캐리</li>
-        <li>제리 마나 150이라 쇼진(또는 여눈 2개 블루) 먼저</li>
-      </ul></div>
-      <div class="blk"><h4>배치</h4><ul>
-        <li>문도는 앞줄 왼쪽이나 오른쪽 세 번째 칸, 누누는 문도 한 칸 바깥</li>
-      </ul></div>
-      <p class="src">최과장 · 실력과운 · 우마애 · OP.GG · TFT 아카데미</p>
     </div>
   </section>
 
   <section class="deck" id="v2" style="--c:var(--value)">
     <div class="head">
-      <span class="code">V2</span><span class="name">블라디 · 렐<small>재즈 · R&amp;B</small></span>
-      <span class="when">제리 밸류인데 AP템이 남음 · 초반 비치팝</span>
-      <span class="tiers"><span class="t S">실력과운<i>S</i></span><span class="t B">아카데미<i>B</i></span></span>
+      <span class="code">V2</span><span class="name">빠른 자야<small>9렙 · Rush 9</small></span>
+      <span class="when">돈·템 증강 + 3-5 전에 자야가 떴을 때만</span>
     </div>
     <div class="body">
-      <a class="shot" href="img/v2/val2.webp" target="_blank" rel="noopener"><img src="img/v2/val2.webp" alt="블라디 렐 밸류덱 배치" loading="lazy" width="1000" height="593"></a>
+      <a class="shot" href="img/v3/xayah.webp" target="_blank" rel="noopener"><img src="img/v3/xayah.webp" alt="빠른 자야 배치" loading="lazy" width="975" height="492"></a>
       <div class="key">
-        <div><em>9렙</em>블라디미르, 렐, 스미치, 제리, 크산테, 나서스, 갈리오, 스웨인, 바드</div>
-        <div><em>핵심 템</em>제리 쇼진·인피·라위 / 블라디 AP템 / 렐 가고일·크가·수맹</div>
-        <div><em>해금</em><b>8렙에 블라디 해금하자마자 AP템 옮기기</b> · 스미치는 이즈리얼+루시안+음반계 거물로 9개</div>
+        <div><em>9렙</em>자야, 잔나, 알룬, 미스 포츈, 문도, 리 신, 오공, 크산테, 레오나</div>
+        <div><em>템</em>잔나 · 자야 · 문도 · 리 신 템이 메인</div>
       </div>
-      <div class="blk"><h4>운영</h4><ul>
-        <li>블라디가 8렙 해금이라 제리 밸류보다 전력 상승이 빠름. 이후 4스테이지 내주고 5-1/5-2 9렙</li>
-        <li>렐은 R&amp;B +1 용도라 탱은 유동적. 쓰레쉬·멜 변형도 가능</li>
+      <div class="blk"><h4>주의</h4><ul>
+        <li>돈하고 템 증강만 먹고 <b>Rush 9</b> 하는 조합</li>
+        <li>모든 조합 중 <b>가장 비싼 덱</b>. 대신 고점은 상당히 높음. 템과 돈이 가장 많이 필요</li>
       </ul></div>
-      <p class="src">TFT 아카데미 · 보드: 발명(PBE)</p>
     </div>
   </section>
-
 </section>
 
 <footer>
-  <p>출처: 최과장 · 실력과운 · 김루윈 · 정동글 영상, <a href="https://op.gg/ko/tft/tier-list" target="_blank" rel="noopener">OP.GG × TFT Labs</a> · <a href="https://tftacademy.com/tierlist/comps" target="_blank" rel="noopener">TFT 아카데미</a> 티어 (12월 3일 확인)</p>
-  <p>보드 사진은 대부분 발명 영상(PBE)의 LoLCHESS.GG 배치도라 일부 기물이 다를 수 있음</p>
-  <p>약어: 치감 치유 감소 · 마깎 마저 감소 · 인피 무한의 대검 · 공지 공허의 지팡이 · 모렐 모렐로노미콘 · 보건 보석 건틀릿 · 피바 피바라기 · 거결 거인의 결의 · 구인수 구인수의 격노검 · 정손 정의의 손길 · 밤끝 밤의 끝자락 · 라위 최후의 속삭임 · 주검 죽음의 검 · 크가 크라운가드 · 수맹 수호자의 맹세 · 여눈 여신의 눈물 · 도장 상징</p>
+  <p>출처: <a href="https://youtu.be/tdu2mlOgkS4" target="_blank" rel="noopener">실력과운 「19.1b 모르면 다들 점수 올릴 때 혼자 못 올라갑니다」</a> · 보드 사진도 같은 영상</p>
+  <p>약어: 치감 치유 감소 · 마깎 마저 감소 · 인피 무한의 대검 · 피바 피바라기 · 구인수 구인수의 격노검 · 여눈 여신의 눈물 · 도장 상징 · 드븐 드레이븐 · 그브 그레이브즈</p>
 </footer>
 </div>
 
