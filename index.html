@@ -52,15 +52,11 @@ nav.tabs a.on{color:var(--fg);border-color:var(--c);background:var(--s2)}
 .guide b{color:var(--fg)}
 
 /* 덱 카드 */
-details.deck{background:var(--s1);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
-details.deck[open]{border-color:color-mix(in srgb,var(--c) 55%,var(--line))}
-details.deck > summary{list-style:none;cursor:pointer;padding:14px 14px 13px;display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center}
-details.deck > summary::-webkit-details-marker{display:none}
+section.deck{background:var(--s1);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+.head{padding:14px 14px 13px;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center}
 .code{grid-row:span 2;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
 .name{font-size:18px;font-weight:800;line-height:1.3;letter-spacing:-.02em}
 .name small{font-size:13px;font-weight:600;color:var(--dim);margin-left:4px}
-.chev{grid-row:span 2;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--s2);color:var(--muted);transition:transform .2s}
-details[open] .chev{transform:rotate(180deg)}
 .when{grid-column:2;font-size:13.5px;color:var(--muted);line-height:1.45}
 .tiers{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
 .t{font-size:11.5px;font-weight:600;color:var(--muted);background:var(--s2);border-radius:6px;padding:2px 7px;line-height:1.6}
@@ -82,24 +78,22 @@ details[open] .chev{transform:rotate(180deg)}
 .body b{color:var(--gold);font-weight:700}
 .src{margin-top:14px;font-size:12px;color:var(--dim)}
 
-/* 변형 카드 */
-.mini{display:grid;gap:8px}
-.mini div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.5}
-.mini strong{display:block;font-size:15.5px;margin-bottom:2px}
+/* 덱 고르기 */
+.pick{background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:6px 14px;margin-bottom:12px}
+.pick h3{margin:10px 0 4px;font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.pr{display:grid;grid-template-columns:7.2em 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.pick h3 + .pr{border-top:0}
+.cond{font-size:14.5px;font-weight:700;line-height:1.4}
+.cond small{display:block;font-size:12px;font-weight:500;color:var(--dim);margin-top:2px}
+.to{display:flex;flex-wrap:wrap;gap:5px}
+.dk{font-size:13.5px;font-weight:700;text-decoration:none;padding:4px 9px;border-radius:8px;line-height:1.35;
+  color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.dk.r{--c:var(--reroll)} .dk.f{--c:var(--fast)} .dk.v{--c:var(--value)}
+.legend{display:flex;gap:12px;font-size:12px;color:var(--dim);margin:2px 2px 10px}
+.legend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:5px}
+footer p{margin:6px 0;line-height:1.5}
+footer a{color:var(--muted)}
 
-/* 꿀팁 */
-.tips{display:grid;gap:8px}
-.tips div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14.5px;line-height:1.55;color:#d3d7e4}
-.tips strong{display:block;color:var(--gold);font-size:15px;margin-bottom:2px}
-
-/* 접는 부가 정보 */
-details.more{margin-top:12px;background:var(--s1);border:1px solid var(--line);border-radius:12px}
-details.more summary{cursor:pointer;padding:12px 14px;font-size:14.5px;font-weight:700;color:var(--muted)}
-details.more > div{padding:0 14px 14px;font-size:13.5px;color:var(--muted)}
-details.more ul{margin:0;padding-left:18px}
-details.more li{margin:4px 0}
-details.more b{color:var(--fg)}
-details.more a{color:var(--gold)}
 
 .totop{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;
   display:grid;place-items:center;background:var(--s2);border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:18px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
@@ -112,17 +106,56 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
 <header id="top">
   <span class="eyebrow">TFT 19시즌 · 패치 19.1 · 12월 3일 기준</span>
   <h1>19시즌 덱 총정리</h1>
-  <p class="lead">덱을 누르면 그 자리에서 펼쳐집니다. 보드 · 최종 덱 · 핵심 템 · 해금 · 빌드업이 카드 하나에 다 있어요.</p>
+  <p class="lead">초반 템·빌드업으로 덱을 고르고, 덱 카드에서 보드 · 최종 덱 · 핵심 템 · 해금을 바로 확인하세요.</p>
 </header>
 
 <nav class="tabs" aria-label="카테고리">
   <div class="row">
+    <a href="#pick" style="--c:var(--gold)"><b></b>덱 고르기</a>
     <a href="#reroll" style="--c:var(--reroll)"><b></b>리롤 5</a>
     <a href="#fast" style="--c:var(--fast)"><b></b>운영 8</a>
     <a href="#value" style="--c:var(--value)"><b></b>밸류 2</a>
-    <a href="#tips" style="--c:var(--gold)"><b></b>꿀팁</a>
   </div>
 </nav>
+
+<!-- ===================== 덱 고르기 ===================== -->
+<section class="cat" id="pick" style="--c:var(--gold)">
+  <div class="cat-h"><h2><span>●</span> 덱 고르기</h2><small>초반 상황 → 갈 덱</small></div>
+  <div class="legend"><span style="--c:var(--reroll)">리롤</span><span style="--c:var(--fast)">4코 운영</span><span style="--c:var(--value)">5코 밸류</span></div>
+
+  <div class="pick">
+    <h3>초반 템</h3>
+    <div class="pr"><div class="cond">구인수</div><div class="to"><a class="dk f" href="#o3">재즈 징크스</a><a class="dk f" href="#o5">7락 베인</a><a class="dk f" href="#o6">재즈 케일</a><a class="dk f" href="#o4">4재주꾼 베인</a></div></div>
+    <div class="pr"><div class="cond">대검 多<small>AD 위주</small></div><div class="to"><a class="dk r" href="#r3">학살자 비에고</a><a class="dk r" href="#r4">드레이븐</a><a class="dk v" href="#v1">EDM 제리</a></div></div>
+    <div class="pr"><div class="cond">지팡이 3개+</div><div class="to"><a class="dk r" href="#r5">말자하</a><a class="dk f" href="#o2">멜·아리</a><a class="dk f" href="#o8">로크·오로라</a></div></div>
+    <div class="pr"><div class="cond">보건 · AP템</div><div class="to"><a class="dk r" href="#r1">하이퍼팝 직스</a><a class="dk r" href="#r2">K/DA 니코</a><a class="dk f" href="#o2">멜·아리</a></div></div>
+    <div class="pr"><div class="cond">마나템 + 레나타</div><div class="to"><a class="dk f" href="#o1">클래식 진</a></div></div>
+    <div class="pr"><div class="cond">템이 애매함<small>AD·AP 섞임</small></div><div class="to"><a class="dk f" href="#o7">비치팝 그레이브즈</a><a class="dk f" href="#o3">재즈 징크스</a></div></div>
+  </div>
+
+  <div class="pick">
+    <h3>초반 빌드업 (2스테이지 기물)</h3>
+    <div class="pr"><div class="cond">2-1 직스 2성</div><div class="to"><a class="dk r" href="#r1">하이퍼팝 직스</a></div></div>
+    <div class="pr"><div class="cond">K/DA<small>니코 · 릴리아</small></div><div class="to"><a class="dk r" href="#r2">K/DA 니코</a><a class="dk f" href="#o2">멜·아리 (니코 홀드)</a></div></div>
+    <div class="pr"><div class="cond">2클래식<small>나서스 · 레나타 · 카타리나</small></div><div class="to"><a class="dk f" href="#o1">클래식 진</a><a class="dk f" href="#o8">로크 (카타 2성)</a></div></div>
+    <div class="pr"><div class="cond">이온 충격기<small>유나라 · 애니 · 직스</small></div><div class="to"><a class="dk f" href="#o3">재즈 징크스</a></div></div>
+    <div class="pr"><div class="cond">락 · 펜타킬<small>나르 · 카밀 · 올라프 · 바루스</small></div><div class="to"><a class="dk f" href="#o5">7락 베인</a><a class="dk f" href="#o6">재즈 케일 (펜타 상징)</a></div></div>
+    <div class="pr"><div class="cond">전쟁기계<small>나르 · 올라프 · 브라움</small></div><div class="to"><a class="dk f" href="#o4">4재주꾼 베인</a><a class="dk r" href="#r4">드레이븐</a></div></div>
+    <div class="pr"><div class="cond">비치팝<small>타릭 · 조이 · 일라오이 · 레넥톤</small></div><div class="to"><a class="dk f" href="#o7">비치팝 그레이브즈</a><a class="dk v" href="#v2">블라디·렐</a></div></div>
+    <div class="pr"><div class="cond">신속타격대 · 경호대<small>잭스 · 유나라 · 케넨</small></div><div class="to"><a class="dk v" href="#v1">EDM 제리</a></div></div>
+    <div class="pr"><div class="cond">HEARTSTEEL<small>엘리스 · 세트 · 케인 · 이즈</small></div><div class="to"><a class="dk v" href="#v1">EDM 제리</a></div></div>
+    <div class="pr"><div class="cond">학살자<small>비에고 · 케인 · 카밀</small></div><div class="to"><a class="dk r" href="#r3">학살자 비에고</a></div></div>
+  </div>
+
+  <div class="pick">
+    <h3>체력 · 증강</h3>
+    <div class="pr"><div class="cond">연승 + 체력 넉넉</div><div class="to"><a class="dk v" href="#v1">EDM 제리</a><a class="dk v" href="#v2">블라디·렐</a></div></div>
+    <div class="pr"><div class="cond">돈 증강<small>파이크 85골드</small></div><div class="to"><a class="dk f" href="#o5">7락 베인</a><a class="dk f" href="#o8">로크·오로라</a><a class="dk f" href="#o7">비치팝</a></div></div>
+    <div class="pr"><div class="cond">클래식 증강</div><div class="to"><a class="dk f" href="#o1">클래식 진</a></div></div>
+    <div class="pr"><div class="cond">수맹 증강</div><div class="to"><a class="dk f" href="#o8">로크·오로라</a></div></div>
+    <div class="pr"><div class="cond">상징<small>펜타킬 · 비치팝 · 락</small></div><div class="to"><a class="dk f" href="#o6">재즈 케일</a><a class="dk f" href="#o7">비치팝</a><a class="dk f" href="#o5">7락 베인</a></div></div>
+  </div>
+</section>
 
 <!-- ===================== 리롤 ===================== -->
 <section class="cat" id="reroll" style="--c:var(--reroll)">
@@ -132,12 +165,12 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
     <li><b>3코</b>: 3-5나 4-1에 7렙 찍고 리롤, 5-1까지 3성</li>
   </ul></div>
 
-  <details class="deck" id="r1" style="--c:var(--reroll)">
-    <summary>
-      <span class="code">R1</span><span class="name">하이퍼팝 직스<small>1코</small></span><span class="chev">▾</span>
+  <section class="deck" id="r1" style="--c:var(--reroll)">
+    <div class="head">
+      <span class="code">R1</span><span class="name">하이퍼팝 직스<small>1코</small></span>
       <span class="when">2-1까지 직스 2성 · 구인수·보건 스타트</span>
       <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t A">최과장<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/zyx.webp" target="_blank" rel="noopener"><img src="img/v2/zyx.webp" alt="하이퍼팝 직스 리롤 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -155,14 +188,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">최과장 · 실력과운 · 김루윈</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="r2" style="--c:var(--reroll)">
-    <summary>
-      <span class="code">R2</span><span class="name">K/DA 니코<small>1코</small></span><span class="chev">▾</span>
+  <section class="deck" id="r2" style="--c:var(--reroll)">
+    <div class="head">
+      <span class="code">R2</span><span class="name">K/DA 니코<small>1코</small></span>
       <span class="when">니코가 빨리 겹침 · K/DA 상징 · 템 스타트</span>
       <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t A">최과장<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/neeko.webp" target="_blank" rel="noopener"><img src="img/v2/neeko.webp" alt="니코 리롤 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -180,14 +213,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">최과장 · 실력과운 · 김루윈</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="r3" style="--c:var(--reroll)">
-    <summary>
-      <span class="code">R3</span><span class="name">학살자 비에고<small>3코</small></span><span class="chev">▾</span>
+  <section class="deck" id="r3" style="--c:var(--reroll)">
+    <div class="head">
+      <span class="code">R3</span><span class="name">학살자 비에고<small>3코</small></span>
       <span class="when">대검 많음 · 비에고·아무무가 잡힘</span>
       <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t B">아카데미<i>B</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/viego.webp" target="_blank" rel="noopener"><img src="img/v2/viego.webp" alt="비에고 리롤 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -206,14 +239,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">실력과운 · 김루윈 · TFT 아카데미</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="r4" style="--c:var(--reroll)">
-    <summary>
-      <span class="code">R4</span><span class="name">드레이븐<small>3코 · 일류 비트</small></span><span class="chev">▾</span>
+  <section class="deck" id="r4" style="--c:var(--reroll)">
+    <div class="head">
+      <span class="code">R4</span><span class="name">드레이븐<small>3코 · 일류 비트</small></span>
       <span class="when">템 스타트 · 드레이븐(+비에고)이 잡힘</span>
       <span class="tiers"><span class="t A">OP.GG<i>A</i></span><span class="t B">아카데미<i>B</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/draven.webp" target="_blank" rel="noopener"><img src="img/v2/draven.webp" alt="드레이븐 리롤 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -230,14 +263,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">실력과운 · 김루윈 · TFT 아카데미</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="r5" style="--c:var(--reroll)">
-    <summary>
-      <span class="code">R5</span><span class="name">말자하<small>3코 · 신동</small></span><span class="chev">▾</span>
+  <section class="deck" id="r5" style="--c:var(--reroll)">
+    <div class="head">
+      <span class="code">R5</span><span class="name">말자하<small>3코 · 신동</small></span>
       <span class="when">지팡이 3개 이상 · 말자하·에코가 잡힘</span>
       <span class="tiers"><span class="t A">OP.GG<i>A</i></span><span class="t B">아카데미<i>B</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/malz.webp" target="_blank" rel="noopener"><img src="img/v2/malz.webp" alt="말자하 리롤 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -254,7 +287,7 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">실력과운 · 김루윈 · TFT 아카데미</p>
     </div>
-  </details>
+  </section>
 </section>
 
 <!-- ===================== 운영 ===================== -->
@@ -266,12 +299,12 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
     <li>9렙 자리는 대부분 <b>스미치</b>: 고유 특성이 아닌 시너지 9개 + 9렙</li>
   </ul></div>
 
-  <details class="deck" id="o1" style="--c:var(--fast)">
-    <summary>
-      <span class="code">O1</span><span class="name">클래식 진<small>쓰레쉬</small></span><span class="chev">▾</span>
+  <section class="deck" id="o1" style="--c:var(--fast)">
+    <div class="head">
+      <span class="code">O1</span><span class="name">클래식 진<small>쓰레쉬</small></span>
       <span class="when">2스테이지 2클래식 · 레나타·나서스 · 클래식 증강</span>
       <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t A">최과장<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/jin.webp" target="_blank" rel="noopener"><img src="img/v2/jin.webp" alt="클래식 진 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -290,14 +323,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">정동글 · 김루윈 · 최과장 · TFT 아카데미</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="o2" style="--c:var(--fast)">
-    <summary>
-      <span class="code">O2</span><span class="name">멜 · 아리<small>안무가 · K/DA</small></span><span class="chev">▾</span>
+  <section class="deck" id="o2" style="--c:var(--fast)">
+    <div class="head">
+      <span class="code">O2</span><span class="name">멜 · 아리<small>안무가 · K/DA</small></span>
       <span class="when">AP템이 많음 · 니코 홀드</span>
       <span class="tiers"><span class="t S">최과장<i>S</i></span><span class="t S">아카데미<i>S</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/ari.webp" target="_blank" rel="noopener"><img src="img/v2/ari.webp" alt="멜 아리 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -311,14 +344,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">최과장 · TFT 아카데미</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="o3" style="--c:var(--fast)">
-    <summary>
-      <span class="code">O3</span><span class="name">재즈 징크스<small>이온 충격기</small></span><span class="chev">▾</span>
+  <section class="deck" id="o3" style="--c:var(--fast)">
+    <div class="head">
+      <span class="code">O3</span><span class="name">재즈 징크스<small>이온 충격기</small></span>
       <span class="when">구인수·AD템 · 유나라·애니·직스 이온 충격기</span>
       <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t A">최과장<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/jinx.webp" target="_blank" rel="noopener"><img src="img/v2/jinx.webp" alt="재즈 징크스 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -336,14 +369,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">최과장 · 실력과운 · 김루윈 · TFT 아카데미</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="o4" style="--c:var(--fast)">
-    <summary>
-      <span class="code">O4</span><span class="name">4재주꾼 베인<small>전쟁기계</small></span><span class="chev">▾</span>
+  <section class="deck" id="o4" style="--c:var(--fast)">
+    <div class="head">
+      <span class="code">O4</span><span class="name">4재주꾼 베인<small>전쟁기계</small></span>
       <span class="when">재주꾼·전쟁기계가 잘 나옴 · 나르 AD 오프너</span>
       <span class="tiers"><span class="t A">OP.GG<i>A</i></span><span class="t A">최과장<i>A</i></span><span class="t A">아카데미<i>A</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/vayne.webp" target="_blank" rel="noopener"><img src="img/v2/vayne.webp" alt="재주꾼 베인 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -361,14 +394,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">최과장 · TFT 아카데미</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="o5" style="--c:var(--fast)">
-    <summary>
-      <span class="code">O5</span><span class="name">7락 베인<small>로크 · 파이크</small></span><span class="chev">▾</span>
+  <section class="deck" id="o5" style="--c:var(--fast)">
+    <div class="head">
+      <span class="code">O5</span><span class="name">7락 베인<small>로크 · 파이크</small></span>
       <span class="when">구인수 스타트 + 락 기물 · 락 상징 · 돈 증강</span>
       <span class="tiers"><span class="t B">아카데미<i>B</i></span><span class="t A">김루윈<i>순방 61%</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/rock7.webp" target="_blank" rel="noopener"><img src="img/v2/rock7.webp" alt="7락 베인 8렙 배치" loading="lazy" width="1000" height="483"></a>
       <div class="key">
@@ -387,14 +420,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">실력과운 · 김루윈 · TFT 아카데미 · 보드: 실력과운 12/2</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="o6" style="--c:var(--fast)">
-    <summary>
-      <span class="code">O6</span><span class="name">재즈 케일<small>펜타킬</small></span><span class="chev">▾</span>
+  <section class="deck" id="o6" style="--c:var(--fast)">
+    <div class="head">
+      <span class="code">O6</span><span class="name">재즈 케일<small>펜타킬</small></span>
       <span class="when">구인수 스타트 · 펜타킬 상징</span>
       <span class="tiers"><span class="t A">OP.GG<i>A</i></span><span class="t A">최과장<i>A 상징</i></span><span class="t B">아카데미<i>B</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/kayle.webp" target="_blank" rel="noopener"><img src="img/v2/kayle.webp" alt="재즈 케일 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -411,14 +444,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">최과장 · 실력과운 · TFT 아카데미</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="o7" style="--c:var(--fast)">
-    <summary>
-      <span class="code">O7</span><span class="name">비치팝 그레이브즈<small>탈리야</small></span><span class="chev">▾</span>
+  <section class="deck" id="o7" style="--c:var(--fast)">
+    <div class="head">
+      <span class="code">O7</span><span class="name">비치팝 그레이브즈<small>탈리야</small></span>
       <span class="when">템이 애매하거나 많음 · 비치팝 상징</span>
       <span class="tiers"><span class="t A">OP.GG<i>A</i></span><span class="t A">최과장<i>A 상징</i></span><span class="t A">아카데미<i>A</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/beach.webp" target="_blank" rel="noopener"><img src="img/v2/beach.webp" alt="비치팝 그레이브즈 8렙 배치" loading="lazy" width="1000" height="483"></a>
       <div class="key">
@@ -437,14 +470,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">최과장 · 실력과운 · 김루윈 · TFT 아카데미 · 보드: 실력과운 12/2</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="o8" style="--c:var(--fast)">
-    <summary>
-      <span class="code">O8</span><span class="name">로크 · 오로라<small>알리스타</small></span><span class="chev">▾</span>
+  <section class="deck" id="o8" style="--c:var(--fast)">
+    <div class="head">
+      <span class="code">O8</span><span class="name">로크 · 오로라<small>알리스타</small></span>
       <span class="when">AP템 각 · 중반에 로크·오로라 · 돈 증강</span>
       <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t B">최과장<i>B</i></span><span class="t B">아카데미<i>B</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/rok.webp" target="_blank" rel="noopener"><img src="img/v2/rok.webp" alt="로크 오로라 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -463,7 +496,7 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">정동글 · 실력과운 · 최과장 · TFT 아카데미</p>
     </div>
-  </details>
+  </section>
 </section>
 
 <!-- ===================== 밸류 ===================== -->
@@ -475,12 +508,12 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
     <li><b>연패하면서 억지로 가지 말 것</b>. 한 번 지면 탈락하는 체력이면 다른 덱</li>
   </ul></div>
 
-  <details class="deck" id="v1" style="--c:var(--value)">
-    <summary>
-      <span class="code">V1</span><span class="name">EDM 제리<small>재즈 · 매니저</small></span><span class="chev">▾</span>
+  <section class="deck" id="v1" style="--c:var(--value)">
+    <div class="head">
+      <span class="code">V1</span><span class="name">EDM 제리<small>재즈 · 매니저</small></span>
       <span class="when">초반 연승 · 체력 넉넉 · AD템 · 돈 증강</span>
       <span class="tiers"><span class="t S">OP.GG<i>S</i></span><span class="t S">최과장<i>S</i></span><span class="t A">아카데미<i>A</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/val1.webp" target="_blank" rel="noopener"><img src="img/v2/val1.webp" alt="제리 밸류덱 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -504,14 +537,14 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">최과장 · 실력과운 · 우마애 · OP.GG · TFT 아카데미</p>
     </div>
-  </details>
+  </section>
 
-  <details class="deck" id="v2" style="--c:var(--value)">
-    <summary>
-      <span class="code">V2</span><span class="name">블라디 · 렐<small>재즈 · R&amp;B</small></span><span class="chev">▾</span>
+  <section class="deck" id="v2" style="--c:var(--value)">
+    <div class="head">
+      <span class="code">V2</span><span class="name">블라디 · 렐<small>재즈 · R&amp;B</small></span>
       <span class="when">제리 밸류인데 AP템이 남음 · 비치팝 오프너</span>
       <span class="tiers"><span class="t B">아카데미<i>B</i></span></span>
-    </summary>
+    </div>
     <div class="body">
       <a class="shot" href="img/v2/val2.webp" target="_blank" rel="noopener"><img src="img/v2/val2.webp" alt="블라디 렐 밸류덱 배치" loading="lazy" width="1000" height="593"></a>
       <div class="key">
@@ -525,66 +558,21 @@ footer{margin-top:28px;font-size:12px;color:var(--dim);text-align:center}
       </ul></div>
       <p class="src">TFT 아카데미 · 보드: 발명(PBE)</p>
     </div>
-  </details>
+  </section>
 
-  <div class="mini" style="margin-top:12px">
-    <div><strong>EDM 미포</strong>미스 포츈, 야스오, 세나, 잭스, 바이, 에코, 렐, 바드, 스미치. 제리가 안 나올 때 AD 대안. 야스오 = 7렙 트루 데미지·학살자 별 합계 6</div>
-    <div><strong>안무가 밸류</strong>아리, 니달리, 라칸, 가렌, 비에고 + 렐, 레오나, 크산테, 문도. 연승 중일 때. 라칸 = 8렙 이상 4연승 또는 3연패</div>
-    <div><strong>바이 재즈 밸류</strong>바이, 잭스, 갈리오, 요릭, 브라움, 레오나, 문도, 바드, 에코, 크산테. 4전쟁기계·3경호대, 제리 없이 바이 캐리</div>
-  </div>
 </section>
 
-<!-- ===================== 꿀팁 ===================== -->
-<section class="cat" id="tips" style="--c:var(--gold)">
-  <div class="cat-h"><h2><span>●</span> 꿀팁</h2><small>시즌 공통</small></div>
-  <div class="tips">
-    <div><strong>8렙 해금 → 다음 턴 리롤</strong>8렙 조건 해금이 많아서 8렙 찍은 턴엔 해금만</div>
-    <div><strong>파이크 85골드</strong>7렙 이상에서 전투가 끝날 때 85골드 보유. 레벨업을 미리 누르면 놓침</div>
-    <div><strong>크라운가드 = 1티어 방템</strong>회복량 증가로 바뀌어 가장 좋은 탱템. 가고일 · 정령의 형상과 탱커 3신기</div>
-    <div><strong>치감 필수</strong>피흡 기물이 많음. 트위스티드 페이트는 패시브 치감</div>
-    <div><strong>스미치</strong>고유 특성이 아닌 시너지 9개 + 9렙. 음표 30개마다 상징 (상징 하나 = 실버 증강 이상)</div>
-    <div><strong>쓰레쉬 너프</strong>해금 매료 250초 → 275초. 2스테이지부터 클래식을 깔아야 함</div>
-    <div><strong>트위스티드 페이트 카드 게임</strong>상점에 같은 코스트 카드가 몇 장 뜨는지로 보상 결정. 4장 이상이면 보상이 커서 쌀먹</div>
-    <div><strong>트루 데미지</strong>매 라운드 승리(A)·패배(B) 중 스택 쌓을 쪽 선택. 기본은 연패, 위험하면 A로</div>
-    <div><strong>소나</strong>콜라보를 켜서 스택 20개(전투 7번 정도) 모은 뒤 10렙이면 등장</div>
-    <div><strong>7코스트 챔피언</strong>라칸(8렙 이후 연승·연패), 스미치(시너지 9개), 소나(콜라보), 내셔 남작(말자하 리롤 외엔 거의 안 씀)</div>
-  </div>
-
-  <details class="more">
-    <summary>사이트별 티어 비교 · 출처 · 약어</summary>
-    <div><ul>
-      <li><b>OP.GG × TFT Labs (19.1) S</b>: 제리 밸류, 재즈 진, 재즈 징크스, 로크 오로라, 재즈 아리, 하이퍼팝, K/DA, 바드 리롤, 비에고, 소나 밸류</li>
-      <li><b>TFT 아카데미</b>: S 아리·알룬 / A 제리, 징크스, K/DA·하이퍼팝, 재주꾼 베인, 진, 비치팝 / B 케일, 로크, 비에고·드레이븐·말자하, 7락 베인, 블라디</li>
-      <li>영상: <a href="https://youtu.be/hG0UnFiES58" target="_blank" rel="noopener">최과장 티어</a> · <a href="https://youtu.be/nc5_DarQfdI" target="_blank" rel="noopener">실력과운 리롤 7</a> · <a href="https://youtu.be/GKi6xiQHn2M" target="_blank" rel="noopener">실력과운 운영 6</a> · <a href="https://youtu.be/H74AARyWTmU" target="_blank" rel="noopener">김루윈 리롤</a> · <a href="https://youtu.be/9iB5Shui4DU" target="_blank" rel="noopener">김루윈 운영</a> · <a href="https://youtu.be/FKfcbffpVY8" target="_blank" rel="noopener">정동글 진</a> · <a href="https://youtu.be/jA7wK9Nw3bQ" target="_blank" rel="noopener">정동글 로크</a></li>
-      <li>사이트: <a href="https://op.gg/ko/tft/tier-list" target="_blank" rel="noopener">OP.GG × TFT Labs</a> · <a href="https://tftacademy.com/tierlist/comps" target="_blank" rel="noopener">TFT 아카데미</a> (12월 3일 확인)</li>
-      <li>보드 사진은 대부분 발명 영상(PBE)의 LoLCHESS.GG 배치도라 일부 기물이 다를 수 있음. 7락 베인·비치팝은 실력과운 12월 2일 영상</li>
-      <li>약어: 치감 치유 감소 · 마깎 마저 감소 · 인피 무한의 대검 · 공지 공허의 지팡이 · 모렐 모렐로노미콘 · 보건 보석 건틀릿 · 피바 피바라기 · 거결 거인의 결의 · 구인수 구인수의 격노검 · 정손 정의의 손길 · 밤끝 밤의 끝자락 · 라위 최후의 속삭임 · 주검 죽음의 검 · 크가 크라운가드 · 수맹 수호자의 맹세 · 여눈 여신의 눈물 · 도장 상징</li>
-    </ul></div>
-  </details>
-</section>
-
-<footer>12월 3일 업데이트</footer>
+<footer>
+  <p>출처: 최과장 · 실력과운 · 김루윈 · 정동글 영상, <a href="https://op.gg/ko/tft/tier-list" target="_blank" rel="noopener">OP.GG × TFT Labs</a> · <a href="https://tftacademy.com/tierlist/comps" target="_blank" rel="noopener">TFT 아카데미</a> 티어 (12월 3일 확인)</p>
+  <p>보드 사진은 대부분 발명 영상(PBE)의 LoLCHESS.GG 배치도라 일부 기물이 다를 수 있음</p>
+  <p>약어: 치감 치유 감소 · 마깎 마저 감소 · 인피 무한의 대검 · 공지 공허의 지팡이 · 모렐 모렐로노미콘 · 보건 보석 건틀릿 · 피바 피바라기 · 거결 거인의 결의 · 구인수 구인수의 격노검 · 정손 정의의 손길 · 밤끝 밤의 끝자락 · 라위 최후의 속삭임 · 주검 죽음의 검 · 크가 크라운가드 · 수맹 수호자의 맹세 · 여눈 여신의 눈물 · 도장 상징</p>
+</footer>
 </div>
 
 <a class="totop" href="#top" aria-label="맨 위로">↑</a>
 
 <script>
 (function(){
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var decks = document.querySelectorAll('details.deck');
-  decks.forEach(function(d){
-    d.addEventListener('toggle', function(){
-      if(!d.open) return;
-      d.scrollIntoView({block:'start', behavior: reduce ? 'auto' : 'smooth'});
-      try{ history.replaceState(null,'','#'+d.id); }catch(e){}
-    });
-  });
-  function openHash(){
-    var el = location.hash && document.getElementById(location.hash.slice(1));
-    if(el && el.matches('details.deck')) el.open = true;
-  }
-  openHash(); addEventListener('hashchange', openHash);
-
   // 지금 보고 있는 카테고리 탭 강조
   var tabs = document.querySelectorAll('nav.tabs a');
   if('IntersectionObserver' in window){
